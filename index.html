@@ -184,21 +184,21 @@
         <div class="glass-card rounded-2xl p-4 relative overflow-hidden">
           <div class="absolute -right-4 -top-4 w-20 h-20 rounded-full bg-cyan-400/15 blur-xl"></div>
           <p class="text-xs font-semibold uppercase tracking-wider text-cyan-300">Volume Total Vendas</p>
-          <p id="kpiTotalSalesValue" class="text-2xl sm:text-3xl font-black text-white mt-1">R$ 1.995.000</p>
-          <p id="kpiTotalSalesCount" class="text-xs text-slate-300 mt-1">21 cotas fechadas na parcial</p>
+          <p id="kpiTotalSalesValue" class="text-2xl sm:text-3xl font-black text-white mt-1">R$ 2.185.000</p>
+          <p id="kpiTotalSalesCount" class="text-xs text-slate-300 mt-1">22 cotas fechadas na parcial</p>
         </div>
 
         <div class="glass-card rounded-2xl p-4 relative overflow-hidden">
           <div class="absolute -right-4 -top-4 w-20 h-20 rounded-full bg-lime-400/15 blur-xl"></div>
           <p class="text-xs font-semibold uppercase tracking-wider text-lime-300">Líder Atual da Folga</p>
-          <p id="kpiLeaderName" class="text-xl sm:text-2xl font-black text-white mt-1 truncate">Hilquias</p>
+          <p id="kpiLeaderName" class="text-xl sm:text-2xl font-black text-white mt-1 truncate">Hilquias (01)</p>
           <p id="kpiLeaderPoints" class="text-xs text-lime-300 font-semibold mt-1">1.140 pts</p>
         </div>
 
         <div class="glass-card rounded-2xl p-4 relative overflow-hidden">
           <div class="absolute -right-4 -top-4 w-20 h-20 rounded-full bg-purple-400/15 blur-xl"></div>
           <p class="text-xs font-semibold uppercase tracking-wider text-purple-300">Pontos da Equipe</p>
-          <p id="kpiTeamPoints" class="text-2xl sm:text-3xl font-black text-white mt-1">2.640</p>
+          <p id="kpiTeamPoints" class="text-2xl sm:text-3xl font-black text-white mt-1">2.875</p>
           <p class="text-xs text-slate-300 mt-1">Soma dos 6 consultores</p>
         </div>
 
@@ -210,52 +210,52 @@
         </div>
       </div>
 
-      <!-- Regras dinâmicas de pontuação -->
+      <!-- Regras resumidas de pontuação -->
       <div class="lg:col-span-7 glass-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
         <div>
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
             <h2 class="text-sm sm:text-base font-extrabold uppercase tracking-wider text-white flex items-center gap-2">
               <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse"></span>
-              Regras de Pontuação — Corrida pela Folga (até 23/12)
+              Regras Resumidas — Corrida pela Folga (até 23/12)
             </h2>
-            <span class="text-xs text-slate-300">Clique em qualquer carro ou card para simular</span>
+            <span class="text-xs font-bold text-emerald-300">Regra "Tudo Verde": 100% dos processos p/ levar o prêmio</span>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-2.5 text-xs">
             <div class="metallic-badge rounded-xl p-3">
-              <div class="font-extrabold text-cyan-300">💰 Valor de Vendas</div>
-              <div class="text-white font-bold mt-0.5">1 pt por R$ 1.000</div>
-              <div class="text-slate-300 mt-0.5">Maior peso financeiro</div>
-            </div>
-
-            <div class="metallic-badge rounded-xl p-3">
-              <div class="font-extrabold text-amber-300">🚗 Qtd. de Vendas</div>
-              <div class="text-white font-bold mt-0.5">+25 pts por venda</div>
-              <div class="text-slate-300 mt-0.5">Ritmo e consistência</div>
+              <div class="font-extrabold text-cyan-300">💰 Vendas</div>
+              <div class="text-white font-bold mt-0.5">1 pt / R$ 1.000</div>
+              <div class="text-slate-300 mt-0.5">+25 pts por cota fechada</div>
             </div>
 
             <div class="metallic-badge rounded-xl p-3">
               <div class="font-extrabold text-lime-300">🎯 Missão da Meta</div>
               <div class="text-white font-bold mt-0.5">+30 pts em dia</div>
-              <div class="text-slate-300 mt-0.5">6/6 confirmados hoje</div>
+              <div class="text-slate-300 mt-0.5">6/6 confirmados</div>
             </div>
 
             <div class="metallic-badge rounded-xl p-3">
-              <div class="font-extrabold text-purple-300">💻 Syonet em Dias (23/12)</div>
-              <div class="text-white font-bold mt-0.5">+50 pts sem atrasos</div>
-              <div class="text-slate-300 mt-0.5">88 cadastros • Tudo ou nada</div>
+              <div class="font-extrabold text-purple-300">💻 Syonet (23/12)</div>
+              <div class="text-white font-bold mt-0.5">+50 pts (tudo verde)</div>
+              <div class="text-slate-300 mt-0.5">88 cadastros + 0 atrasos</div>
             </div>
 
             <div class="metallic-badge rounded-xl p-3">
               <div class="font-extrabold text-orange-300">📋 Planilha Safra 2024</div>
-              <div class="text-white font-bold mt-0.5">+20 pts em dia</div>
-              <div class="text-slate-300 mt-0.5">Base 239 CPFs atualizada</div>
+              <div class="text-white font-bold mt-0.5">+20 pts concluída</div>
+              <div class="text-slate-300 mt-0.5">Base 239 CPFs em dia</div>
             </div>
 
             <div class="metallic-badge rounded-xl p-3">
-              <div class="font-extrabold text-rose-300">📊 Planilha Safra Set/26–Dez/26</div>
-              <div class="text-white font-bold mt-0.5">+20 pts em dia</div>
-              <div class="text-slate-300 mt-0.5">Base 184 clientes atualizada</div>
+              <div class="font-extrabold text-rose-300">📊 Safra Set/26–Dez/26</div>
+              <div class="text-white font-bold mt-0.5">+20 pts concluída</div>
+              <div class="text-slate-300 mt-0.5">Base 184 clientes em dia</div>
+            </div>
+
+            <div class="metallic-badge rounded-xl p-3">
+              <div class="font-extrabold text-amber-300">🏆 Elegibilidade</div>
+              <div class="text-white font-bold mt-0.5">Critério eliminatório</div>
+              <div class="text-slate-300 mt-0.5">Descumpriu, passa ao próximo</div>
             </div>
           </div>
         </div>
@@ -363,7 +363,7 @@
           <label class="flex items-center justify-between p-3 rounded-xl bg-slate-950/80 border border-white/10 cursor-pointer hover:border-purple-400/40 transition">
             <div>
               <span class="font-bold text-sm text-white">💻 Syonet em dias (conferência 23/12)</span>
-              <span class="block text-xs text-slate-400">88 cadastros + 0 atrasos (tudo ou nada: sem 100% = 0 pts)</span>
+              <span class="block text-xs text-slate-400">88 cadastros + 0 atrasos (tudo verde: sem 100% = 0 pts)</span>
             </div>
             <div class="flex items-center gap-3">
               <span class="text-xs font-extrabold text-purple-300">+50 pts</span>
@@ -417,8 +417,8 @@
 
   <script>
     /**
-     * Dados iniciais oficiais da parcial (14/12) da Gincana de vendas Hyundai 01/12 a 23/12.
-     * Cada consultor possui uma cor automotiva vibrante e número de largada.
+     * Dados oficiais atualizados em 15/12/2026 da Gincana de vendas Hyundai 01/12 a 23/12.
+     * Eduardo atualizado: 4 cotas (R$ 460.000,00) + Planilha Safra Set/26 a 08/12 concluída (+20 pts) = 610 pts (2º lugar).
      */
     const INITIAL_SELLERS = [
       {
@@ -434,6 +434,20 @@
         syonetDone: false,     // +50 pts (88 cadastros + 0 atrasos)
         safra2024Done: false,  // +20 pts
         safraSet26Done: false  // +20 pts
+      },
+      {
+        id: 'eduardo',
+        name: 'Eduardo',
+        fullName: 'Eduardo da Silva Reis',
+        carNumber: '04',
+        color: '#FF7A00',      // Laranja Turbo
+        accent: '#C2410C',
+        salesQty: 4,
+        salesValue: 460000,
+        missionDone: true,     // +30 pts
+        syonetDone: false,     // +50 pts (88 cadastros + 0 atrasos)
+        safra2024Done: false,  // +20 pts
+        safraSet26Done: true   // +20 pts (Planilha Set/26 a 08/12 concluída)
       },
       {
         id: 'lidiane',
@@ -458,20 +472,6 @@
         accent: '#047857',
         salesQty: 3,
         salesValue: 280000,
-        missionDone: true,
-        syonetDone: false,
-        safra2024Done: false,
-        safraSet26Done: false
-      },
-      {
-        id: 'eduardo',
-        name: 'Eduardo',
-        fullName: 'Eduardo da Silva Reis',
-        carNumber: '04',
-        color: '#FF7A00',      // Laranja Turbo
-        accent: '#C2410C',
-        salesQty: 3,
-        salesValue: 270000,
         missionDone: true,
         syonetDone: false,
         safra2024Done: false,
@@ -520,7 +520,7 @@
      * - Valor de vendas: 1 pt por R$ 1.000
      * - Quantidade de vendas: +25 pts por venda
      * - Missão da meta: +30 pts
-     * - Syonet em dias (23/12): +50 pts
+     * - Syonet em dias (23/12 - 88 cadastros + 0 atrasos): +50 pts
      * - Safra 2024 em dias: +20 pts
      * - Safra Set/26 a Dez/26 em dias: +20 pts
      */
@@ -572,8 +572,7 @@
 
     /**
      * Gera o SVG ilustrado de um carro esportivo Hyundai apontando claramente para a DIREITA
-     * (rumo à linha de chegada): traseira com aerofólio e lanterna vermelha à esquerda,
-     * para-brisa inclinado para frente, capô longo, grade frontal e faróis com feixe de luz à direita.
+     * (rumo à linha de chegada).
      */
     function renderCarSVG(color, accent, number) {
       const uid = `beam-${number}`;
@@ -595,7 +594,7 @@
           <!-- Aerofólio traseiro (lado esquerdo) -->
           <path d="M11 22H21L19 27H13L11 22Z" fill="${accent}" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1" />
 
-          <!-- Carroceria aerodinâmica orientada para a direita (traseira alta à esquerda -> capô baixo e bicudo à direita) -->
+          <!-- Carroceria aerodinâmica orientada para a direita -->
           <path d="M12 37V28C12 26 14 25 17 25H26L41 14C45 11.5 51 11 58 11H71C77 11 82 13.5 87 18L96 25.5L111 28.5C115 29.5 117 32.5 117 36.5V43C117 45 115.5 47 113.5 47H104C102 40 96 36 89 36C82 36 76 40 74 47H43C41 40 35 36 28 36C21 36 15 40 13 47H11C9.5 47 8.5 45.5 8.5 44V39.5C8.5 38 10 37 12 37Z"
             fill="${color}" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1.5" />
 
@@ -673,272 +672,178 @@
       document.getElementById('kpiGoalScale').textContent = `${formatNumber(scaleMax)} pts`;
       document.getElementById('flagScaleLabel').textContent = `${formatNumber(scaleMax)} pts`;
 
-      // Renderiza a pista de corrida
+      // Renderiza Pista de Corrida
       const trackContainer = document.getElementById('raceTrackContainer');
-      trackContainer.innerHTML = ranked.map((seller, idx) => {
-        const position = idx + 1;
+      trackContainer.innerHTML = ranked.map((seller, index) => {
+        const position = index + 1;
         const badge = getMedalBadge(position);
-        // Progresso limitado entre 4% e 88% da largura útil antes da bandeira quadriculada
-        const rawPct = (seller.score.total / scaleMax) * 100;
-        const carLeftPct = Math.max(4, Math.min(86, rawPct * 0.86));
-        const barWidthPct = Math.max(4, Math.min(100, rawPct));
+        const pct = Math.min(92, Math.max(4, (seller.score.total / scaleMax) * 90));
 
         return `
-          <div class="asphalt-lane rounded-2xl border border-white/10 overflow-hidden flex items-stretch min-h-[78px] sm:min-h-[86px]">
-            <!-- Coluna esquerda: posição e nome do vendedor -->
-            <button type="button" onclick="openEditor('${seller.id}')" title="Clique para editar ${seller.fullName}"
-              class="w-36 sm:w-48 shrink-0 px-3 py-2 bg-slate-950/90 border-r border-white/10 flex flex-col justify-center text-left hover:bg-slate-900 transition z-10">
-              <div class="flex items-center justify-between gap-1">
-                <span class="text-[10px] font-black px-2 py-0.5 rounded-full ${badge.classes}">${badge.label}</span>
-                <span class="text-xs font-extrabold" style="color: ${seller.color}">#${seller.carNumber}</span>
-              </div>
-              <span class="text-sm sm:text-base font-black text-white truncate mt-1">${seller.name}</span>
-              <span class="text-[11px] text-slate-400 truncate">${seller.salesQty} venda(s) • ${formatBRL(seller.salesValue)}</span>
-            </button>
-
-            <!-- Faixa de corrida -->
-            <div class="relative flex-1 speed-lines flex items-center pr-12 sm:pr-14 overflow-hidden">
-              <!-- Barra de progresso colorida atrás do carro -->
-              <div class="h-2.5 rounded-full transition-all duration-700 ml-3"
-                style="width: ${barWidthPct}%; background: linear-gradient(90deg, ${seller.accent}, ${seller.color}); box-shadow: 0 0 16px ${seller.color}66;">
-              </div>
-
-              <!-- Carro estilizado clicável -->
-              <button type="button" onclick="openEditor('${seller.id}')"
-                class="race-car absolute top-1/2 -translate-y-1/2 cursor-pointer focus:outline-none group"
-                style="left: ${carLeftPct}%;"
-                aria-label="Editar pontuação de ${seller.fullName}">
-                <div class="relative">
-                  ${renderCarSVG(seller.color, seller.accent, seller.carNumber)}
-                  <span class="opacity-0 group-hover:opacity-100 transition-opacity absolute -top-5 left-1/2 -translate-x-1/2 whitespace-nowrap text-[10px] font-black px-2 py-0.5 rounded-md bg-white text-slate-950 shadow">
-                    Editar
-                  </span>
+          <div onclick="openEditor('${seller.id}')"
+               class="asphalt-lane rounded-2xl border border-white/10 hover:border-cyan-400/50 transition cursor-pointer overflow-hidden group">
+            <div class="speed-lines relative h-24 sm:h-28 flex items-center px-3 sm:px-4">
+              <!-- Info fixa da raia à esquerda -->
+              <div class="w-36 sm:w-48 shrink-0 z-20 pr-2 bg-slate-950/75 backdrop-blur-sm py-2 px-2.5 rounded-xl border border-white/10">
+                <div class="flex items-center justify-between gap-1">
+                  <span class="text-[10px] font-black px-2 py-0.5 rounded-md ${badge.classes}">${badge.label}</span>
+                  <span class="text-xs font-black text-white">${formatNumber(seller.score.total)} pts</span>
                 </div>
-              </button>
+                <div class="flex items-center gap-1.5 mt-1">
+                  <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${seller.color}"></span>
+                  <p class="font-extrabold text-sm sm:text-base text-white truncate">${seller.name}</p>
+                </div>
+                <p class="text-[11px] text-slate-300 truncate">${seller.salesQty} cotas • ${formatBRL(seller.salesValue)}</p>
+              </div>
 
-              <!-- Pontuação à direita na raia -->
-              <div class="ml-auto mr-2 sm:mr-3 text-right z-10 bg-slate-950/75 backdrop-blur-sm px-2.5 py-1 rounded-xl border border-white/10">
-                <div class="text-sm sm:text-base font-black text-white leading-none">${formatNumber(seller.score.total)}</div>
-                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-300 mt-0.5">pts</div>
+              <!-- Área da pista onde o carro avança -->
+              <div class="relative flex-1 h-full ml-2 mr-10 sm:mr-12">
+                <!-- Rastro luminoso atrás do carro -->
+                <div class="absolute top-1/2 -translate-y-1/2 left-0 h-3 rounded-r-full opacity-35 transition-all duration-700"
+                     style="width: ${pct}%; background: linear-gradient(90deg, transparent, ${seller.color});"></div>
+
+                <!-- Carro posicionado conforme pontuação -->
+                <div class="race-car absolute top-1/2 -translate-y-1/2 -translate-x-1/2 flex flex-col items-center"
+                     style="left: ${pct}%;">
+                  <div class="px-2 py-0.5 rounded-full text-[10px] font-black bg-slate-950/90 text-white border border-white/20 mb-0.5 shadow whitespace-nowrap">
+                    ${seller.name} • ${formatNumber(seller.score.total)} pts
+                  </div>
+                  ${renderCarSVG(seller.color, seller.accent, seller.carNumber)}
+                </div>
+              </div>
+
+              <!-- Linha de chegada quadriculada à direita -->
+              <div class="checkered-flag w-8 sm:w-10 h-full absolute right-0 top-0 bottom-0 border-l-2 border-amber-400/80 flex items-center justify-center">
+                <span class="bg-slate-950/90 text-amber-300 text-[9px] font-black px-1 py-0.5 rounded -rotate-90 tracking-widest uppercase">
+                  META
+                </span>
               </div>
             </div>
-
-            <!-- Bandeira quadriculada na linha de chegada -->
-            <div class="w-9 sm:w-11 shrink-0 checkered-flag border-l-2 border-cyan-300/60" title="Linha de chegada (23/12)"></div>
           </div>
         `;
       }).join('');
 
-      // Renderiza os cards detalhados com toggles rápidos de tarefas
+      // Renderiza Cards do Ranking
       const grid = document.getElementById('consultantsGrid');
-      grid.innerHTML = ranked.map((seller, idx) => {
-        const position = idx + 1;
+      grid.innerHTML = ranked.map((seller, index) => {
+        const position = index + 1;
         const badge = getMedalBadge(position);
+        const s = seller.score;
+        const diffLeader = leader.score.total - s.total;
 
         return `
-          <article class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between border border-white/10 hover:border-white/25 transition">
+          <article class="glass-card rounded-2xl p-5 flex flex-col justify-between border border-white/10 hover:border-cyan-400/40 transition shadow-lg">
             <div>
-              <!-- Topo do card -->
               <div class="flex items-start justify-between gap-3">
                 <div class="flex items-center gap-3">
-                  <div class="w-11 h-11 rounded-2xl flex items-center justify-center font-black text-base text-slate-950 shadow-md shrink-0"
-                    style="background: ${seller.color};">
-                    ${seller.carNumber}
+                  <div class="w-11 h-11 rounded-2xl flex items-center justify-center font-black text-slate-950 text-base shadow-md shrink-0"
+                       style="background:${seller.color}">
+                    #${seller.carNumber}
                   </div>
                   <div>
-                    <div class="flex items-center gap-2 flex-wrap">
-                      <span class="text-[10px] font-black px-2 py-0.5 rounded-full ${badge.classes}">${badge.label}</span>
-                      <span class="text-xs text-slate-400">${seller.fullName}</span>
+                    <div class="flex items-center gap-2">
+                      <span class="text-[11px] font-black px-2 py-0.5 rounded-md ${badge.classes}">${badge.label}</span>
+                      ${position === 1
+                        ? '<span class="text-[11px] font-bold text-lime-300">Na liderança</span>'
+                        : `<span class="text-[11px] text-slate-400">-${formatNumber(diffLeader)} pts do 1º</span>`
+                      }
                     </div>
-                    <h3 class="text-lg font-black text-white mt-0.5">${seller.name}</h3>
+                    <h3 class="text-lg font-black text-white mt-1">${seller.name}</h3>
+                    <p class="text-xs text-slate-400">${seller.fullName}</p>
                   </div>
                 </div>
 
                 <div class="text-right">
-                  <div class="text-2xl font-black text-white">${formatNumber(seller.score.total)}</div>
-                  <div class="text-[11px] font-bold uppercase tracking-wider text-cyan-300">pontos</div>
+                  <p class="text-2xl font-black text-white">${formatNumber(s.total)}</p>
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-cyan-300">pontos</p>
                 </div>
               </div>
 
-              <!-- Resumo de vendas -->
-              <div class="mt-4 grid grid-cols-2 gap-2.5 bg-slate-950/70 rounded-xl p-3 border border-white/10">
+              <!-- Resumo financeiro e de cotas -->
+              <div class="grid grid-cols-2 gap-2.5 mt-4 p-3 rounded-xl bg-slate-950/75 border border-white/10 text-xs">
                 <div>
-                  <span class="text-[11px] text-slate-400 block">Valor Vendido (1 pt/mil)</span>
-                  <span class="text-sm font-extrabold text-white">${formatBRL(seller.salesValue)}</span>
-                  <span class="text-xs font-bold text-cyan-300 block">+${formatNumber(seller.score.valuePoints)} pts</span>
+                  <span class="text-slate-400 block">Volume Vendido</span>
+                  <span class="font-extrabold text-white text-sm">${formatBRL(seller.salesValue)}</span>
+                  <span class="text-cyan-300 font-semibold block">+${formatNumber(s.valuePoints)} pts</span>
                 </div>
                 <div>
-                  <span class="text-[11px] text-slate-400 block">Qtd. Vendas (+25 pts)</span>
-                  <span class="text-sm font-extrabold text-white">${seller.salesQty} venda(s)</span>
-                  <span class="text-xs font-bold text-amber-300 block">+${formatNumber(seller.score.qtyPoints)} pts</span>
+                  <span class="text-slate-400 block">Cotas Fechadas</span>
+                  <span class="font-extrabold text-white text-sm">${seller.salesQty} ${seller.salesQty === 1 ? 'cota' : 'cotas'}</span>
+                  <span class="text-amber-300 font-semibold block">+${formatNumber(s.qtyPoints)} pts</span>
                 </div>
               </div>
 
-              <!-- Toggles rápidos das entregas até 23/12 -->
-              <div class="mt-3.5 grid grid-cols-2 gap-2 text-xs">
-                <button type="button" onclick="toggleTask('${seller.id}', 'missionDone')"
-                  class="px-2.5 py-2 rounded-xl border text-left transition flex items-center justify-between ${
-                    seller.missionDone
-                      ? 'bg-lime-400/15 border-lime-400/50 text-lime-200 font-bold'
-                      : 'bg-slate-950/60 border-white/10 text-slate-400 hover:text-white'
-                  }">
-                  <span class="truncate">🎯 Meta (+30)</span>
-                  <span>${seller.missionDone ? '✅' : '○'}</span>
-                </button>
-
-                <button type="button" onclick="toggleTask('${seller.id}', 'syonetDone')"
-                  title="88 cadastros + 0 atrasos na conferência 23/12 (tudo ou nada)"
-                  class="px-2.5 py-2 rounded-xl border text-left transition flex items-center justify-between ${
-                    seller.syonetDone
-                      ? 'bg-purple-400/20 border-purple-400/50 text-purple-200 font-bold'
-                      : 'bg-slate-950/60 border-white/10 text-slate-400 hover:text-white'
-                  }">
-                  <span class="truncate">💻 Syonet 88 (+50)</span>
-                  <span>${seller.syonetDone ? '✅' : '○'}</span>
-                </button>
-
-                <button type="button" onclick="toggleTask('${seller.id}', 'safra2024Done')"
-                  class="px-2.5 py-2 rounded-xl border text-left transition flex items-center justify-between ${
-                    seller.safra2024Done
-                      ? 'bg-orange-400/20 border-orange-400/50 text-orange-200 font-bold'
-                      : 'bg-slate-950/60 border-white/10 text-slate-400 hover:text-white'
-                  }">
-                  <span class="truncate">📋 Safra 24 (+20)</span>
-                  <span>${seller.safra2024Done ? '✅' : '○'}</span>
-                </button>
-
-                <button type="button" onclick="toggleTask('${seller.id}', 'safraSet26Done')"
-                  class="px-2.5 py-2 rounded-xl border text-left transition flex items-center justify-between ${
-                    seller.safraSet26Done
-                      ? 'bg-cyan-400/20 border-cyan-400/50 text-cyan-200 font-bold'
-                      : 'bg-slate-950/60 border-white/10 text-slate-400 hover:text-white'
-                  }">
-                  <span class="truncate">📊 Set/26 (+20)</span>
-                  <span>${seller.safraSet26Done ? '✅' : '○'}</span>
-                </button>
+              <!-- Status das tarefas (tudo verde) -->
+              <div class="mt-3.5 flex flex-wrap gap-1.5 text-[11px] font-bold">
+                <span class="px-2.5 py-1 rounded-lg ${seller.missionDone ? 'bg-lime-500/20 text-lime-300 border border-lime-400/30' : 'bg-slate-800/80 text-slate-400 border border-white/10'}">
+                  ${seller.missionDone ? '✓' : '○'} Missão (+30)
+                </span>
+                <span class="px-2.5 py-1 rounded-lg ${seller.syonetDone ? 'bg-purple-500/20 text-purple-300 border border-purple-400/30' : 'bg-slate-800/80 text-slate-400 border border-white/10'}">
+                  ${seller.syonetDone ? '✓' : '○'} Syonet 88 (+50)
+                </span>
+                <span class="px-2.5 py-1 rounded-lg ${seller.safra2024Done ? 'bg-orange-500/20 text-orange-300 border border-orange-400/30' : 'bg-slate-800/80 text-slate-400 border border-white/10'}">
+                  ${seller.safra2024Done ? '✓' : '○'} Safra 24 (+20)
+                </span>
+                <span class="px-2.5 py-1 rounded-lg ${seller.safraSet26Done ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-400/30' : 'bg-slate-800/80 text-slate-400 border border-white/10'}">
+                  ${seller.safraSet26Done ? '✓' : '○'} Set/26 (+20)
+                </span>
               </div>
             </div>
 
-            <!-- Rodapé do card -->
-            <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between">
-              <span class="text-xs text-slate-400">
-                Tarefas: <strong class="text-white">+${seller.score.missionPoints + seller.score.syonetPoints + seller.score.safra2024Points + seller.score.safraSet26Points} pts</strong>
-              </span>
-              <button type="button" onclick="openEditor('${seller.id}')"
-                class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-white/10 hover:bg-cyan-400 hover:text-slate-950 text-white transition">
-                Editar Vendas & Pontos
-              </button>
-            </div>
+            <button type="button" onclick="openEditor('${seller.id}')"
+              class="mt-4 w-full py-2.5 px-4 rounded-xl text-xs font-extrabold uppercase tracking-wider bg-white/10 hover:bg-cyan-500 hover:text-slate-950 text-white transition flex items-center justify-center gap-2">
+              Editar / Simular ${seller.name}
+            </button>
           </article>
         `;
       }).join('');
-
-      applyViewMode();
     }
 
     /**
-     * Alterna diretamente o status de uma entrega/tarefa para simulação rápida.
-     */
-    function toggleTask(sellerId, field) {
-      const target = sellers.find(s => s.id === sellerId);
-      if (!target) return;
-      target[field] = !target[field];
-      renderApp();
-    }
-
-    /**
-     * Alterna entre as visualizações: Tudo, Só Pista, ou Ranking & Cards.
+     * Alterna entre visualização completa, só pista ou só ranking.
      */
     function setViewMode(mode) {
       currentViewMode = mode;
-      applyViewMode();
-    }
+      const track = document.getElementById('trackSection');
+      const rank = document.getElementById('rankSection');
 
-    function applyViewMode() {
-      const trackSec = document.getElementById('trackSection');
-      const rankSec = document.getElementById('rankSection');
-
-      trackSec.classList.toggle('hidden', currentViewMode === 'rank');
-      rankSec.classList.toggle('hidden', currentViewMode === 'track');
-
-      const mapIds = {
-        all: 'btnViewAll',
-        track: 'btnViewTrack',
-        rank: 'btnViewRank'
-      };
+      track.classList.toggle('hidden', mode === 'rank');
+      rank.classList.toggle('hidden', mode === 'track');
 
       document.querySelectorAll('.view-btn').forEach(btn => {
         btn.classList.remove('bg-cyan-500', 'text-slate-950', 'shadow');
-        btn.classList.add('text-slate-300', 'hover:text-white');
+        btn.classList.add('text-slate-300');
       });
 
-      const activeBtn = document.getElementById(mapIds[currentViewMode]);
-      if (activeBtn) {
-        activeBtn.classList.remove('text-slate-300', 'hover:text-white');
-        activeBtn.classList.add('bg-cyan-500', 'text-slate-950', 'shadow');
-      }
+      const activeId = mode === 'all' ? 'btnViewAll' : mode === 'track' ? 'btnViewTrack' : 'btnViewRank';
+      const activeBtn = document.getElementById(activeId);
+      activeBtn.classList.add('bg-cyan-500', 'text-slate-950', 'shadow');
+      activeBtn.classList.remove('text-slate-300');
     }
 
     /**
-     * Restaura todos os valores para a parcial oficial de 14/12.
+     * Abre o modal de edição para um consultor específico.
      */
-    function resetToPartial() {
-      sellers = cloneData(INITIAL_SELLERS);
-      renderApp();
-    }
+    function openEditor(sellerId) {
+      const seller = sellers.find(s => s.id === sellerId);
+      if (!seller) return;
 
-    /**
-     * Gera e copia para a área de transferência o texto atualizado do ranking para WhatsApp.
-     */
-    function copyRankingToClipboard() {
-      const ranked = getRankedSellers();
-      const medals = ['🥇', '🥈', '🥉', '4️⃣', '5️⃣', '6️⃣'];
+      document.getElementById('editSellerId').value = seller.id;
+      document.getElementById('modalSellerName').textContent = `${seller.name} — Carro #${seller.carNumber}`;
+      document.getElementById('modalColorDot').style.backgroundColor = seller.color;
 
-      const lines = [
-        '🏆 *GINCANA DE VENDAS HYUNDAI — 01/12 A 23/12* 🏆',
-        '📍 _Orvel Hyundai | Conferência final: 23/12_',
-        ''
-      ];
+      document.getElementById('editSalesQty').value = seller.salesQty;
+      document.getElementById('editSalesValue').value = seller.salesValue;
+      document.getElementById('editMission').checked = seller.missionDone;
+      document.getElementById('editSyonet').checked = seller.syonetDone;
+      document.getElementById('editSafra2024').checked = seller.safra2024Done;
+      document.getElementById('editSafraSet26').checked = seller.safraSet26Done;
 
-      ranked.forEach((s, idx) => {
-        const medal = medals[idx] || `${idx + 1}º`;
-        const metaIcon = s.missionDone ? '✅' : '⏳';
-        const syonetIcon = s.syonetDone ? '✅' : '⏳';
-        const s24Icon = s.safra2024Done ? '✅' : '⏳';
-        const s26Icon = s.safraSet26Done ? '✅' : '⏳';
+      updateModalPreview();
 
-        lines.push(`${medal} *${idx + 1}º ${s.name}* — *${formatNumber(s.score.total)} pts*`);
-        lines.push(`   └ 💰 ${formatBRL(s.salesValue)} (${s.score.valuePoints} pts) | 🚗 ${s.salesQty} venda(s) (${s.score.qtyPoints} pts)`);
-        lines.push(`   └ 🎯 Meta: ${metaIcon} | 💻 Syonet (88 cad.): ${syonetIcon} | 📋 Safra 24: ${s24Icon} | 📊 Set/26: ${s26Icon}`);
-      });
-
-      lines.push('');
-      lines.push('📌 *REGRAS DE PONTUAÇÃO:*');
-      lines.push('• Valor vendido: 1 pt por R$ 1.000');
-      lines.push('• Quantidade de vendas: +25 pts por venda');
-      lines.push('• Missão da meta em dias: +30 pts');
-      lines.push('• Syonet em dias (23/12): +50 pts (88 cadastros + 0 atrasos — tudo ou nada)');
-      lines.push('• Planilha Safra 2024 em dias: +20 pts');
-      lines.push('• Planilha Safra Set/26 a Dez/26 em dias: +20 pts');
-
-      const textToCopy = lines.join('\n');
-      const textarea = document.createElement('textarea');
-      textarea.value = textToCopy;
-      textarea.style.position = 'fixed';
-      textarea.style.opacity = '0';
-      document.body.appendChild(textarea);
-      textarea.select();
-      try {
-        document.execCommand('copy');
-        const label = document.getElementById('copyBtnLabel');
-        if (label) {
-          label.textContent = 'Copiado!';
-          setTimeout(() => { label.textContent = 'Copiar WhatsApp'; }, 2200);
-        }
-      } catch (err) {
-        // Fallback silencioso sem alert()
-      }
-      document.body.removeChild(textarea);
+      const modal = document.getElementById('editorModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
     }
 
     function closeEditor() {
@@ -954,7 +859,7 @@
     }
 
     function updateModalPreview() {
-      const tempSeller = {
+      const temp = {
         salesQty: Number(document.getElementById('editSalesQty').value) || 0,
         salesValue: Number(document.getElementById('editSalesValue').value) || 0,
         missionDone: document.getElementById('editMission').checked,
@@ -962,49 +867,80 @@
         safra2024Done: document.getElementById('editSafra2024').checked,
         safraSet26Done: document.getElementById('editSafraSet26').checked
       };
+      const score = calculateScore(temp);
+      const tasksPts = score.missionPoints + score.syonetPoints + score.safra2024Points + score.safraSet26Points;
 
-      const sc = calculateScore(tempSeller);
-      const tasksSum = sc.missionPoints + sc.syonetPoints + sc.safra2024Points + sc.safraSet26Points;
-
-      document.getElementById('modalPreviewTotal').textContent = `${formatNumber(sc.total)} pts`;
+      document.getElementById('modalPreviewTotal').textContent = `${formatNumber(score.total)} pts`;
       document.getElementById('modalPreviewBreakdown').textContent =
-        `Valor: ${formatNumber(sc.valuePoints)} pts • Qtd: ${formatNumber(sc.qtyPoints)} pts • Tarefas: ${formatNumber(tasksSum)} pts`;
+        `Valor: ${formatNumber(score.valuePoints)} + Cotas: ${formatNumber(score.qtyPoints)} + Tarefas: ${formatNumber(tasksPts)}`;
     }
 
     function saveEditorChanges(event) {
       event.preventDefault();
       const id = document.getElementById('editSellerId').value;
-      const seller = sellers.find(s => s.id === id);
-      if (!seller) return;
+      const idx = sellers.findIndex(s => s.id === id);
+      if (idx === -1) return;
 
-      seller.salesQty = Math.max(0, parseInt(document.getElementById('editSalesQty').value, 10) || 0);
-      seller.salesValue = Math.max(0, Number(document.getElementById('editSalesValue').value) || 0);
-      seller.missionDone = document.getElementById('editMission').checked;
-      seller.syonetDone = document.getElementById('editSyonet').checked;
-      seller.safra2024Done = document.getElementById('editSafra2024').checked;
-      seller.safraSet26Done = document.getElementById('editSafraSet26').checked;
+      sellers[idx] = {
+        ...sellers[idx],
+        salesQty: Math.max(0, parseInt(document.getElementById('editSalesQty').value, 10) || 0),
+        salesValue: Math.max(0, parseFloat(document.getElementById('editSalesValue').value) || 0),
+        missionDone: document.getElementById('editMission').checked,
+        syonetDone: document.getElementById('editSyonet').checked,
+        safra2024Done: document.getElementById('editSafra2024').checked,
+        safraSet26Done: document.getElementById('editSafraSet26').checked
+      };
 
       closeEditor();
       renderApp();
     }
 
-    // Listeners para atualizar a prévia do modal em tempo real
+    /**
+     * Restaura os valores oficiais atuais da parcial.
+     */
+    function resetToPartial() {
+      sellers = cloneData(INITIAL_SELLERS);
+      renderApp();
+    }
+
+    /**
+     * Copia o placar formatado para o grupo do WhatsApp da equipe.
+     */
+    function copyRankingToClipboard() {
+      const ranked = getRankedSellers();
+      const totalValue = ranked.reduce((acc, s) => acc + s.salesValue, 0);
+      const totalQty = ranked.reduce((acc, s) => acc + s.salesQty, 0);
+
+      const lines = [
+        '🏁 *GINCANA DE VENDAS HYUNDAI (01/12 a 23/12)* 🏁',
+        `📊 *Parcial Equipe:* ${totalQty} cotas | ${formatBRL(totalValue)}`,
+        '',
+        ...ranked.map((s, i) => {
+          const medal = i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : `${i + 1}º`;
+          return `${medal} *${s.name}* — *${formatNumber(s.score.total)} pts* (${s.salesQty} cotas | ${formatBRL(s.salesValue)})`;
+        }),
+        '',
+        '✅ *Regras:* 1 pt/R$1 mil + 25 pts/cota | Missão (+30) | Syonet 88 cad. até 23/12 (+50) | Planilhas Safra 24 e Set/26 (+20 cada). *Tudo verde p/ levar o prêmio!*'
+      ];
+
+      navigator.clipboard.writeText(lines.join('
+')).then(() => {
+        const label = document.getElementById('copyBtnLabel');
+        label.textContent = 'Placar Copiado!';
+        setTimeout(() => {
+          label.textContent = 'Copiar WhatsApp';
+        }, 2200);
+      });
+    }
+
+    // Listeners em tempo real no modal
     ['editSalesQty', 'editSalesValue', 'editMission', 'editSyonet', 'editSafra2024', 'editSafraSet26'].forEach(id => {
-      document.addEventListener('input', (e) => {
-        if (e.target && e.target.id === id) updateModalPreview();
-      });
-      document.addEventListener('change', (e) => {
-        if (e.target && e.target.id === id) updateModalPreview();
-      });
+      document.getElementById(id).addEventListener('input', updateModalPreview);
+      document.getElementById(id).addEventListener('change', updateModalPreview);
     });
 
-    // Fecha o modal com a tecla ESC
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeEditor();
-    });
-
-    // Inicialização ao carregar a página
-    window.addEventListener('DOMContentLoaded', renderApp);
+    // Inicializa a pista e o ranking ao carregar
+    renderApp();
   </script>
 </body>
 </html>
