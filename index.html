@@ -923,8 +923,7 @@
         '✅ *Regras:* 1 pt/R$1 mil + 25 pts/cota | Missão (+30) | Syonet 88 cad. até 23/12 (+50) | Planilhas Safra 24 e Set/26 (+20 cada). *Tudo verde p/ levar o prêmio!*'
       ];
 
-      navigator.clipboard.writeText(lines.join('
-')).then(() => {
+      navigator.clipboard.writeText(lines.join('\\n')).then(() => {
         const label = document.getElementById('copyBtnLabel');
         label.textContent = 'Placar Copiado!';
         setTimeout(() => {
