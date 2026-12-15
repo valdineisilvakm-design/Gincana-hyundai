@@ -1024,8 +1024,8 @@
 
       ranked.forEach((r, idx) => {
         const statusTag = r.allGreen ? "✅ Tudo Verdinho" : `⏳ Pend: ${r.missingItems.join(", ")}`;
-        lines.push(`${medals[idx] || `${idx + 1}º`} *${r.shortName}* — *${formatInt(r.total)} pts* (${statusTag})`);
-        lines.push(`   └ ${formatBRL(r.valor)} | ${r.cotas} ${r.cotas === 1 ? "cota" : "cotas"} | Vendas: ${formatInt(r.ptsVendas)} pts`);
+        lines.push(`${medals[idx] \vert{}\vert{} `${idx + 1}º`} *${r.shortName}* — *${formatInt(r.total)} pts* (${statusTag})`);
+        lines.push(`   └ ${formatBRL(r.valor)} \vert{}${r.cotas} ${r.cotas === 1 ? "cota" : "cotas"} \vert{} Vendas: ${formatInt(r.ptsVendas)} pts`);
       });
 
       lines.push("");
@@ -1083,7 +1083,7 @@
         <div class="kpi-card">
           <div class="kpi-label">Volume Total da Equipe</div>
           <div class="kpi-value">${formatBRL(totalVendas)}</div>
-          <div class="kpi-sub">${((totalVendas / 4000000) * 100).toFixed(1)}% da meta de R$ 4.000.000</div>
+          <div class="kpi-sub">${((totalVendas / 4000000) * 100).toFixed(1)}\% da meta de R$ 4.000.000</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-label">Cotas Fechadas</div>
@@ -1097,7 +1097,7 @@
         </div>
         <div class="kpi-card">
           <div class="kpi-label">100% "Tudo Verdinho"</div>
-          <div class="kpi-value">${allGreenCount} / ${ranked.length}</div>
+          <div class="kpi-value">${allGreenCount} /${ranked.length}</div>
           <div class="kpi-sub">Syonet: 88 cadastros + 0 atrasos</div>
         </div>
       `;
@@ -1116,7 +1116,7 @@
         banner.className = "champion-banner warn";
         banner.innerHTML = `
           <div>
-            <div class="champ-title">⚡ ALERTA DE ELEGIBILIDADE: ${leader.shortName} lidera com ${formatInt(leader.total)} pts, mas ${eligibleChamp.shortName} está 100% elegível</div>
+            <div class="champ-title">⚡ ALERTA DE ELEGIBILIDADE: ${leader.shortName} lidera com ${formatInt(leader.total)} pts, mas${eligibleChamp.shortName} está 100% elegível</div>
             <div class="champ-desc">Pela regra de desclassificação, se o líder mantiver pendências (${leader.missingItems.join(", ")}) em 23/12, a vaga do 1º lugar passa para quem estiver 100% verdinho.</div>
           </div>
           <span class="mini-chip chip-pend">REGRA ATIVA</span>
@@ -1161,8 +1161,7 @@
             <div class="road-area">
               <div class="road-center-line"></div>
               <div class="car-mover" style="left: ${pct}%;">
-                <span class="car-tag">#${r.carNumber} • ${formatInt(r.total)} pts</span>
-                ${renderCarSVG(r.color, r.accent)}
+                <span class="car-tag">#${r.carNumber} • ${formatInt(r.total)} pts</span>${renderCarSVG(r.color, r.accent)}
               </div>
             </div>
 
@@ -1182,10 +1181,10 @@
                 <div style="display:flex; align-items:center; gap:6px; margin-bottom:3px;">
                   <span class="pos-badge ${posClass}">${pos}º LUGAR</span>
                   <span class="car-swatch" style="background:${r.color};"></span>
-                  <strong style="font-size:0.95rem;">#${r.carNumber} ${r.name}</strong>
+                  <strong style="font-size:0.95rem;">#${r.carNumber}${r.name}</strong>
                 </div>
                 <div style="font-size:0.78rem; color:var(--muted);">
-                  Vendas: <strong>${formatBRL(r.valor)}</strong> (${r.cotas} ${r.cotas === 1 ? "cota" : "cotas"})
+                  Vendas: <strong>${formatBRL(r.valor)}</strong> (${r.cotas}${r.cotas === 1 ? "cota" : "cotas"})
                 </div>
               </div>
               <div class="pts-box">
@@ -1216,31 +1215,4 @@
                 <span>Missão Meta (+30)</span>
               </label>
               <label class="task-toggle ${r.syonet ? "active" : ""}">
-                <input type="checkbox" ${r.syonet ? "checked" : ""} onchange="updateField('${r.id}', 'syonet', this.checked)" />
-                <span>Syonet 88 cad. (+50)</span>
-              </label>
-              <label class="task-toggle ${r.safra24 ? "active" : ""}">
-                <input type="checkbox" ${r.safra24 ? "checked" : ""} onchange="updateField('${r.id}', 'safra24', this.checked)" />
-                <span>Safra 2024 (+20)</span>
-              </label>
-              <label class="task-toggle ${r.safraSetDez ? "active" : ""}">
-                <input type="checkbox" ${r.safraSetDez ? "checked" : ""} onchange="updateField('${r.id}', 'safraSetDez', this.checked)" />
-                <span>Safra Set-Dez (+20)</span>
-              </label>
-            </div>
-
-            <div class="breakdown">
-              <span>Vendas: <strong>${formatInt(r.ptsVendas)} pts</strong> (${formatInt(r.ptsValor)} + ${formatInt(r.ptsCotas)})</span>
-              <span>Tarefas: <strong>${formatInt(r.ptsMissao + r.ptsSyonet + r.ptsSafra24 + r.ptsSafraSetDez)} pts</strong></span>
-            </div>
-          </div>
-        `;
-      }).join("");
-
-      document.getElementById("waPreview").textContent = buildWhatsAppText(ranked, eligibleChamp, leader);
-    }
-
-    renderAll();
-  </script>
-</body>
-</html>
+                <input type="checkbox" ${r.syonet ? "checked" : ""} onchange="updateField('${r.
