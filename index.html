@@ -3,528 +3,902 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gincana de Vendas • Orvel Hyundai (Ponto 341002)</title>
+  <title>Corrida pela Folga • Orvel Hyundai (Ponto 341002)</title>
+  <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Fonte Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap');
     body {
       font-family: 'Inter', sans-serif;
       background-color: #0b1120;
       color: #f8fafc;
     }
-    .track-lane {
+
+    /* Faixas verticais sutis do asfalto da pista */
+    .track-lanes-bg {
       background-image: repeating-linear-gradient(
         90deg,
-        rgba(255, 255, 255, 0.04) 0px,
-        rgba(255, 255, 255, 0.04) 24px,
-        transparent 24px,
-        transparent 48px
+        rgba(30, 41, 59, 0.35) 0px,
+        rgba(30, 41, 59, 0.35) 28px,
+        rgba(15, 23, 42, 0.65) 28px,
+        rgba(15, 23, 42, 0.65) 56px
       );
     }
-    .finish-line {
-      background-image: conic-gradient(#ffffff 90deg, #0f172a 90deg 180deg, #ffffff 180deg 270deg, #0f172a 270deg);
-      background-size: 14px 14px;
+
+    /* Linha de chegada quadriculada */
+    .checkered-flag {
+      background-image:
+        linear-gradient(45deg, #ffffff 25%, transparent 25%),
+        linear-gradient(-45deg, #ffffff 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #ffffff 75%),
+        linear-gradient(-45deg, transparent 75%, #ffffff 75%);
+      background-size: 12px 12px;
+      background-position: 0 0, 0 6px, 6px -6px, -6px 0;
+      background-color: #0f172a;
     }
-    .car-transition {
-      transition: left 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+
+    /* Animação suave do carro na pista */
+    .race-car-wrapper {
+      transition: left 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b1120;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #334155;
     }
   </style>
 </head>
-<body class="min-h-screen pb-12">
+<body class="min-h-screen flex flex-col selection:bg-blue-600 selection:text-white">
 
-  <!-- HEADER -->
-  <header class="bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 border-b border-blue-800/40 sticky top-0 z-30 shadow-lg">
-    <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-      <div>
-        <div class="flex items-center gap-2">
-          <span class="bg-blue-600 text-white text-xs font-extrabold px-2.5 py-0.5 rounded uppercase tracking-wider">Orvel Hyundai • Ponto 341002</span>
-          <span id="badge-atualizacao" class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-xs font-semibold px-2.5 py-0.5 rounded">Parcial: 16/12/2026</span>
+  <!-- HEADER FIXO NO TOPO -->
+  <header class="sticky top-0 z-40 bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 border-b border-blue-900/50 shadow-xl backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <!-- Título e Badges -->
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1.5">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-bold tracking-wider uppercase bg-blue-600 text-white shadow-sm">
+              ORVEL HYUNDAI • PONTO 341002
+            </span>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold bg-emerald-950/90 text-emerald-400 border border-emerald-700/60">
+              Parcial: 16/12/2026
+            </span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white flex items-center gap-2">
+            <span>🏁</span>
+            <span>Corrida pela Folga • Dezembro 2026</span>
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-300 mt-0.5">
+            Período: 01/12/2026 a 23/12/2026 • Critério Eliminatório:
+            <span class="font-bold text-emerald-400">TUDO VERDE</span>
+          </p>
         </div>
-        <h1 class="text-2xl md:text-3xl font-black tracking-tight text-white mt-1">
-          🏁 Corrida pela Folga • Dezembro 2026
-        </h1>
-        <p class="text-xs text-slate-400">Período: 01/12/2026 a 23/12/2026 • Critério Eliminatório: <strong class="text-emerald-400">TUDO VERDE</strong></p>
-      </div>
 
-      <!-- CONTROLES DE VISUALIZAÇÃO E AÇÕES -->
-      <div class="flex flex-wrap items-center gap-2">
-        <div class="bg-slate-800/90 p-1 rounded-lg border border-slate-700 flex text-xs font-semibold">
-          <button onclick="setView('all')" id="btn-view-all" class="px-3 py-1.5 rounded-md bg-blue-600 text-white transition">Tudo</button>
-          <button onclick="setView('track')" id="btn-view-track" class="px-3 py-1.5 rounded-md text-slate-300 hover:text-white transition">Só Pista</button>
-          <button onclick="setView('cards')" id="btn-view-cards" class="px-3 py-1.5 rounded-md text-slate-300 hover:text-white transition">Ranking & Cards</button>
+        <!-- Controles e Botões de Ação -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <!-- Seletor de Visualização -->
+          <div class="inline-flex rounded-xl bg-slate-900/90 p-1 border border-slate-700/80" role="group">
+            <button
+              type="button"
+              id="view-all"
+              onclick="setViewMode('all')"
+              class="px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition-all bg-blue-600 text-white shadow"
+            >
+              Tudo
+            </button>
+            <button
+              type="button"
+              id="view-track"
+              onclick="setViewMode('track')"
+              class="px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition-all text-slate-300 hover:text-white"
+            >
+              Só Pista
+            </button>
+            <button
+              type="button"
+              id="view-cards"
+              onclick="setViewMode('cards')"
+              class="px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition-all text-slate-300 hover:text-white"
+            >
+              Ranking &amp; Cards
+            </button>
+          </div>
+
+          <!-- Botão Copiar WhatsApp -->
+          <button
+            type="button"
+            onclick="copyWhatsAppSummary()"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white shadow-lg shadow-emerald-950/50 transition-all cursor-pointer"
+          >
+            <span>📲</span>
+            <span>Copiar WhatsApp</span>
+          </button>
+
+          <!-- Botão Restaurar Parcial -->
+          <button
+            type="button"
+            onclick="restoreOfficialData()"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800 hover:bg-slate-700 active:scale-95 text-slate-200 border border-slate-700 transition-all cursor-pointer"
+            title="Restaurar dados oficiais da parcial de 16/12/2026"
+          >
+            <span>↺</span>
+            <span>Restaurar Parcial</span>
+          </button>
         </div>
-
-        <button onclick="copyWhatsApp()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3.5 py-2.5 rounded-lg shadow flex items-center gap-1.5 transition cursor-pointer">
-          <span>📲</span> Copiar WhatsApp
-        </button>
-
-        <button onclick="resetData()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 text-xs font-semibold px-3 py-2.5 rounded-lg transition cursor-pointer" title="Desfaz simulações e volta para a parcial oficial">
-          ↺ Restaurar Parcial
-        </button>
       </div>
     </div>
   </header>
 
-  <main class="max-w-7xl mx-auto px-4 mt-6 space-y-6">
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
 
-    <!-- KPIs CONSOLIDADOS -->
-    <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-      <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-4 shadow">
-        <p class="text-xs font-semibold text-slate-400 uppercase">Volume Total Vendido</p>
-        <p id="kpi-volume" class="text-2xl md:text-3xl font-black text-emerald-400 mt-1">R$ 2.345.000</p>
-        <p class="text-xs text-slate-500 mt-1">1 pt a cada R$ 1.000,00</p>
+    <!-- 4 CARDS KPI NO TOPO -->
+    <section aria-label="Indicadores Gerais" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <!-- KPI 1: Volume Total Vendido -->
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 shadow-lg">
+        <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Volume Total Vendido</p>
+        <p id="kpi-volume" class="text-2xl sm:text-3xl font-extrabold text-emerald-400 mt-1.5">R$ 2.345.000</p>
+        <p class="text-xs text-slate-400 mt-1.5">1 pt a cada R$ 1.000,00</p>
       </div>
 
-      <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-4 shadow">
-        <p class="text-xs font-semibold text-slate-400 uppercase">Cotas Fechadas</p>
-        <p id="kpi-cotas" class="text-2xl md:text-3xl font-black text-blue-400 mt-1">24 cotas</p>
-        <p class="text-xs text-slate-500 mt-1">+25 pts por cota fechada</p>
+      <!-- KPI 2: Cotas Fechadas -->
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 shadow-lg">
+        <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Cotas Fechadas</p>
+        <p id="kpi-cotas" class="text-2xl sm:text-3xl font-extrabold text-blue-400 mt-1.5">24 cotas</p>
+        <p class="text-xs text-slate-400 mt-1.5">+25 pts por cota fechada</p>
       </div>
 
-      <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-4 shadow">
-        <p class="text-xs font-semibold text-slate-400 uppercase">Líder da Folga</p>
-        <p id="kpi-lider" class="text-2xl md:text-3xl font-black text-amber-400 mt-1 truncate">1º Hilquias</p>
-        <p id="kpi-lider-pts" class="text-xs text-slate-400 mt-1">1.285 pts acumulados</p>
+      <!-- KPI 3: Líder da Folga -->
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 shadow-lg">
+        <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Líder da Folga</p>
+        <p id="kpi-leader" class="text-2xl sm:text-3xl font-extrabold text-amber-400 mt-1.5 truncate">1º Hilquias</p>
+        <p id="kpi-leader-pts" class="text-xs text-slate-400 mt-1.5">1.285 pts acumulados</p>
       </div>
 
-      <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-4 shadow">
-        <p class="text-xs font-semibold text-slate-400 uppercase">Pontuação da Equipe</p>
-        <p id="kpi-pontos" class="text-2xl md:text-3xl font-black text-purple-400 mt-1">3.185 pts</p>
-        <p id="kpi-escala" class="text-xs text-slate-500 mt-1">Meta pista: 1.500 pts</p>
+      <!-- KPI 4: Pontuação da Equipe -->
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 shadow-lg">
+        <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Pontuação da Equipe</p>
+        <p id="kpi-team-pts" class="text-2xl sm:text-3xl font-extrabold text-purple-400 mt-1.5">3.245 pts</p>
+        <p class="text-xs text-slate-400 mt-1.5">Meta pista: 1.500 pts</p>
       </div>
     </section>
 
-    <!-- ALERTA DE SIMULAÇÃO ATIVA -->
-    <div id="sim-banner" class="hidden bg-amber-500/15 border border-amber-500/40 text-amber-200 px-4 py-3 rounded-xl flex items-center justify-between text-xs">
-      <span>⚠️ <strong>Modo Simulação Ativo:</strong> Os valores exibidos incluem alterações temporárias de teste.</span>
-      <button onclick="resetData()" class="underline font-bold hover:text-white ml-4">Voltar para Parcial Oficial (16/12)</button>
-    </div>
-
-    <!-- AUTÓDROMO VIRTUAL -->
-    <section id="section-track" class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 md:p-6 shadow-xl">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+    <!-- SEÇÃO AUTÓDROMO VIRTUAL -->
+    <section id="section-track" class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xl">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5">
         <div>
-          <h2 class="text-lg font-extrabold text-white flex items-center gap-2">
-            🏎️ Autódromo Virtual • Disputa em Tempo Real
+          <h2 class="text-lg sm:text-xl font-extrabold text-white flex items-center gap-2">
+            <span>🏎️</span>
+            <span>Autódromo Virtual • Disputa em Tempo Real</span>
           </h2>
-          <p class="text-xs text-slate-400">Avanço proporcional à pontuação total (Vendas + Cotas + Entregas Tudo Verde)</p>
+          <p class="text-xs sm:text-sm text-slate-400 mt-0.5">
+            Avanço proporcional à pontuação total (Vendas + Cotas + Entregas Tudo Verde)
+          </p>
         </div>
-        <span class="text-xs font-semibold bg-slate-800 text-slate-300 px-3 py-1 rounded-full border border-slate-700">
-          Chegada: <strong id="track-max-label" class="text-amber-400">1.500 pts</strong>
-        </span>
+        <div class="self-start sm:self-auto inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-800/90 border border-slate-700 text-xs font-semibold text-slate-300">
+          <span>Chegada:</span>
+          <span class="text-amber-400 font-extrabold">1.500 pts</span>
+        </div>
       </div>
 
-      <div class="relative bg-slate-950 border border-slate-800 rounded-xl overflow-hidden">
-        <!-- Linha de Chegada -->
-        <div class="finish-line w-4 absolute top-0 bottom-0 right-12 z-10 opacity-90 border-l border-r border-slate-600"></div>
-        <div id="track-container" class="divide-y divide-slate-800/80">
-          <!-- Raias geradas via JS -->
-        </div>
+      <!-- Pista com 6 Raias Horizontais -->
+      <div id="track-container" class="rounded-xl border border-slate-800 overflow-hidden bg-slate-950/80 divide-y divide-slate-800/90">
+        <!-- Raias renderizadas via JS -->
       </div>
     </section>
 
-    <!-- RANKING & CARDS INDIVIDUAIS -->
+    <!-- SEÇÃO RANKING & CHECKLIST "TUDO VERDE" -->
     <section id="section-cards" class="space-y-4">
-      <div class="flex items-center justify-between">
-        <h2 class="text-lg font-extrabold text-white">🏆 Classificação & Checklist "Tudo Verde"</h2>
-        <span class="text-xs text-slate-400">Clique em <strong>Simular</strong> para testar cenários</span>
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <h2 class="text-lg sm:text-xl font-extrabold text-white flex items-center gap-2">
+          <span>🏆</span>
+          <span>Classificação &amp; Checklist "Tudo Verde"</span>
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-400">
+          Clique em <span class="text-slate-200 font-semibold">Simular</span> para testar cenários
+        </p>
       </div>
 
-      <div id="cards-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        <!-- Cards gerados via JS -->
+      <!-- Grid de 3 colunas com os 6 cards individuais -->
+      <div id="cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Cards renderizados via JS -->
       </div>
-    </section>
-
-    <!-- REGRAS DE PONTUAÇÃO -->
-    <section class="bg-slate-900/70 border border-slate-800 rounded-xl p-4 text-xs text-slate-400">
-      <h3 class="font-bold text-slate-200 uppercase tracking-wider mb-2">📋 Regras Oficiais de Pontuação & Elegibilidade (23/12)</h3>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
-        <div>• <strong>Volume:</strong> 1 pt a cada R$ 1.000,00 vendidos</div>
-        <div>• <strong>Cotas Fechadas:</strong> +25 pts por cota</div>
-        <div>• <strong>Missão da Meta em Dia:</strong> +30 pts</div>
-        <div>• <strong>Syonet (88 cad. / 0 atrasos):</strong> +50 pts (Tudo Verde)</div>
-        <div>• <strong>Planilha Safra 2024 (239 CPFs):</strong> +20 pts</div>
-        <div>• <strong>Planilha Safra Set–Dez/26 (184):</strong> +20 pts</div>
-      </div>
-      <p class="mt-2 text-amber-400/90">
-        <strong>Critério Eliminatório:</strong> Para conquistar a folga, o líder precisa estar com 100% das entregas obrigatórias concluídas ("Tudo Verde") na conferência de 23/12. Caso contrário, o prêmio passa ao próximo colocado elegível.
-      </p>
     </section>
 
   </main>
 
+  <!-- RODAPÉ COM REGRAS OFICIAIS -->
+  <footer class="mt-10 border-t border-slate-800/90 bg-slate-950/80 py-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs text-slate-400">
+      <div class="space-y-1">
+        <p class="font-bold text-slate-300">📋 Regras Oficiais de Pontuação • Gincana Orvel Hyundai (Ponto 341002)</p>
+        <p>
+          • <span class="text-slate-200 font-semibold">Volume Vendido:</span> 1 pt a cada R$ 1.000,00 faturados &nbsp;|&nbsp;
+          • <span class="text-slate-200 font-semibold">Cotas Fechadas:</span> +25 pts por cota &nbsp;|&nbsp;
+          • <span class="text-slate-200 font-semibold">Checklist Tudo Verde:</span> Missão da Meta (+30 pts), Syonet 100% Verde (+50 pts), Planilha Safra 2024 (+20 pts), Planilha Safra Set–Dez/26 (+20 pts).
+        </p>
+      </div>
+      <div class="px-3 py-2 rounded-xl bg-emerald-950/40 border border-emerald-800/50 text-emerald-300 font-medium shrink-0">
+        ⚠️ Critério Eliminatório em <strong>23/12/2026</strong>: É obrigatório estar <strong>TUDO VERDE</strong> para conquistar a folga.
+      </div>
+    </div>
+  </footer>
+
   <!-- MODAL DE SIMULAÇÃO -->
-  <div id="sim-modal" class="hidden fixed inset-0 bg-black/75 z-50 flex items-center justify-center p-4">
-    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+  <div id="sim-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-5">
       <div class="flex items-center justify-between border-b border-slate-800 pb-3">
         <div>
-          <span class="text-xs font-bold text-blue-400 uppercase">Simulador Rápido</span>
-          <h3 id="modal-name" class="text-xl font-black text-white">Consultor</h3>
+          <span class="text-xs font-bold uppercase tracking-wider text-blue-400">Simulador de Cenário</span>
+          <h3 id="sim-modal-title" class="text-xl font-extrabold text-white mt-0.5">Consultor</h3>
         </div>
-        <button onclick="closeModal()" class="text-slate-400 hover:text-white text-xl font-bold px-2">&times;</button>
+        <button
+          type="button"
+          onclick="closeSimModal()"
+          class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center font-bold cursor-pointer"
+        >
+          ✕
+        </button>
       </div>
 
-      <div class="grid grid-cols-2 gap-3">
+      <div class="space-y-4">
+        <!-- Input Cotas -->
         <div>
-          <label class="block text-xs font-semibold text-slate-400 mb-1">Qtd. Cotas</label>
-          <input type="number" id="modal-cotas" min="0" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white font-bold focus:outline-none focus:border-blue-500" />
+          <label for="sim-cotas" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">
+            Cotas Fechadas (+25 pts cada)
+          </label>
+          <input
+            type="number"
+            id="sim-cotas"
+            min="0"
+            step="1"
+            oninput="updateSimPreview()"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white font-bold focus:outline-none focus:border-blue-500"
+          />
         </div>
+
+        <!-- Input Volume em Milhares -->
         <div>
-          <label class="block text-xs font-semibold text-slate-400 mb-1">Volume (R$ mil)</label>
-          <input type="number" id="modal-volume" min="0" step="10" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white font-bold focus:outline-none focus:border-blue-500" />
+          <label for="sim-volume" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">
+            Volume Vendido em R$ Mil (1 pt por R$ 1 mil)
+          </label>
+          <div class="relative">
+            <span class="absolute left-3.5 top-2.5 text-slate-400 font-bold">R$</span>
+            <input
+              type="number"
+              id="sim-volume"
+              min="0"
+              step="1"
+              oninput="updateSimPreview()"
+              class="w-full pl-10 pr-14 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white font-bold focus:outline-none focus:border-blue-500"
+            />
+            <span class="absolute right-3.5 top-2.5 text-slate-400 text-sm font-semibold">.000</span>
+          </div>
+        </div>
+
+        <!-- Checkboxes do Checklist -->
+        <div class="space-y-2 pt-1">
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-300">Checklist "Tudo Verde"</p>
+
+          <label class="flex items-center justify-between p-2.5 rounded-xl bg-slate-950/90 border border-slate-800 cursor-pointer hover:border-slate-700">
+            <span class="flex items-center gap-2.5 text-sm font-medium text-slate-200">
+              <input type="checkbox" id="sim-missao" onchange="updateSimPreview()" class="w-4 h-4 rounded accent-emerald-500" />
+              <span>Missão da Meta</span>
+            </span>
+            <span class="text-xs font-bold text-emerald-400">+30 pts</span>
+          </label>
+
+          <label class="flex items-center justify-between p-2.5 rounded-xl bg-slate-950/90 border border-slate-800 cursor-pointer hover:border-slate-700">
+            <span class="flex items-center gap-2.5 text-sm font-medium text-slate-200">
+              <input type="checkbox" id="sim-syonet" onchange="updateSimPreview()" class="w-4 h-4 rounded accent-emerald-500" />
+              <span>Syonet 100% Verde</span>
+            </span>
+            <span class="text-xs font-bold text-emerald-400">+50 pts</span>
+          </label>
+
+          <label class="flex items-center justify-between p-2.5 rounded-xl bg-slate-950/90 border border-slate-800 cursor-pointer hover:border-slate-700">
+            <span class="flex items-center gap-2.5 text-sm font-medium text-slate-200">
+              <input type="checkbox" id="sim-safra24" onchange="updateSimPreview()" class="w-4 h-4 rounded accent-emerald-500" />
+              <span>Planilha Safra 2024</span>
+            </span>
+            <span class="text-xs font-bold text-emerald-400">+20 pts</span>
+          </label>
+
+          <label class="flex items-center justify-between p-2.5 rounded-xl bg-slate-950/90 border border-slate-800 cursor-pointer hover:border-slate-700">
+            <span class="flex items-center gap-2.5 text-sm font-medium text-slate-200">
+              <input type="checkbox" id="sim-safraset" onchange="updateSimPreview()" class="w-4 h-4 rounded accent-emerald-500" />
+              <span>Planilha Safra Set–Dez/26</span>
+            </span>
+            <span class="text-xs font-bold text-emerald-400">+20 pts</span>
+          </label>
+        </div>
+
+        <!-- Preview Total Simulado -->
+        <div class="flex items-center justify-between p-3.5 rounded-xl bg-blue-950/50 border border-blue-800/60">
+          <span class="text-sm font-semibold text-blue-200">Pontuação Simulada:</span>
+          <span id="sim-preview-total" class="text-xl font-extrabold text-white">0 pts</span>
         </div>
       </div>
 
-      <div class="space-y-2 pt-2 border-t border-slate-800">
-        <p class="text-xs font-bold text-slate-300 uppercase">Entregas Obrigatórias (Tudo Verde)</p>
-
-        <label class="flex items-center justify-between bg-slate-950 p-2.5 rounded-lg border border-slate-800 cursor-pointer">
-          <span class="text-xs font-medium text-slate-200">Missão da Meta em Dia (+30 pts)</span>
-          <input type="checkbox" id="modal-missao" class="w-4 h-4 accent-emerald-500" />
-        </label>
-
-        <label class="flex items-center justify-between bg-slate-950 p-2.5 rounded-lg border border-slate-800 cursor-pointer">
-          <span class="text-xs font-medium text-slate-200">Syonet 100% Verde (+50 pts)</span>
-          <input type="checkbox" id="modal-syonet" class="w-4 h-4 accent-emerald-500" />
-        </label>
-
-        <label class="flex items-center justify-between bg-slate-950 p-2.5 rounded-lg border border-slate-800 cursor-pointer">
-          <span class="text-xs font-medium text-slate-200">Planilha Safra 2024 (+20 pts)</span>
-          <input type="checkbox" id="modal-safra24" class="w-4 h-4 accent-emerald-500" />
-        </label>
-
-        <label class="flex items-center justify-between bg-slate-950 p-2.5 rounded-lg border border-slate-800 cursor-pointer">
-          <span class="text-xs font-medium text-slate-200">Planilha Safra Set–Dez/26 (+20 pts)</span>
-          <input type="checkbox" id="modal-safraset" class="w-4 h-4 accent-emerald-500" />
-        </label>
-      </div>
-
-      <div class="flex justify-end gap-2 pt-3">
-        <button onclick="closeModal()" class="px-4 py-2 rounded-lg text-xs font-semibold text-slate-300 hover:bg-slate-800">Cancelar</button>
-        <button onclick="applySimulation()" class="px-4 py-2 rounded-lg text-xs font-bold bg-blue-600 hover:bg-blue-500 text-white shadow">Aplicar Simulação</button>
+      <div class="flex items-center justify-end gap-2.5 pt-2">
+        <button
+          type="button"
+          onclick="closeSimModal()"
+          class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 cursor-pointer"
+        >
+          Cancelar
+        </button>
+        <button
+          type="button"
+          onclick="applySimulation()"
+          class="px-4 py-2 rounded-xl text-sm font-bold bg-blue-600 hover:bg-blue-500 text-white shadow-lg cursor-pointer"
+        >
+          Aplicar na Pista
+        </button>
       </div>
     </div>
   </div>
 
-  <!-- TOAST FEEDBACK -->
-  <div id="toast" class="hidden fixed bottom-5 right-5 bg-emerald-600 text-white text-xs font-bold px-4 py-3 rounded-xl shadow-xl z-50">
-    ✅ Placar copiado para o WhatsApp!
+  <!-- TOAST DE NOTIFICAÇÃO -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300 bg-emerald-600 text-white px-4 py-3 rounded-xl shadow-2xl font-semibold text-sm flex items-center gap-2">
+    <span>✅</span>
+    <span id="toast-msg">Resumo copiado para o WhatsApp!</span>
   </div>
 
   <script>
-    // DADOS OFICIAIS - PARCIAL 16/12/2026
+    // =========================================================================
+    // 1. DADOS OFICIAIS EXATOS DA PARCIAL 16/12/2026 (OFFICIAL_DATA)
+    // =========================================================================
+    const TRACK_GOAL_PTS = 1500;
+    const PARCIAL_DATE = '16/12/2026';
+
     const OFFICIAL_DATA = [
       {
-        id: 1,
-        num: "01",
-        name: "Hilquias",
-        color: "bg-blue-600",
+        id: 'hilquias',
+        number: '#01',
+        name: 'Hilquias',
+        hex: '#2563eb',
+        darkHex: '#1d4ed8',
+        bgClass: 'bg-blue-600',
+        textClass: 'text-blue-400',
+        borderClass: 'border-amber-500/70',
         cotas: 10,
         volumeMil: 985,
-        missao: false,
+        missao: true,
         syonet: false,
         safra24: false,
         safraSet: true
       },
       {
-        id: 2,
-        num: "02",
-        name: "Lidiane",
-        color: "bg-emerald-600",
+        id: 'lidiane',
+        number: '#02',
+        name: 'Lidiane',
+        hex: '#059669',
+        darkHex: '#047857',
+        bgClass: 'bg-emerald-600',
+        textClass: 'text-emerald-400',
+        borderClass: 'border-slate-800',
         cotas: 5,
         volumeMil: 470,
-        missao: false,
+        missao: true,
         syonet: false,
         safra24: false,
         safraSet: true
       },
       {
-        id: 3,
-        num: "03",
-        name: "Eduardo",
-        color: "bg-amber-500",
+        id: 'eduardo',
+        number: '#03',
+        name: 'Eduardo',
+        hex: '#f59e0b',
+        darkHex: '#d97706',
+        bgClass: 'bg-amber-500',
+        textClass: 'text-amber-400',
+        borderClass: 'border-slate-800',
         cotas: 4,
         volumeMil: 460,
-        missao: false,
+        missao: true,
         syonet: false,
         safra24: false,
         safraSet: true
       },
       {
-        id: 4,
-        num: "04",
-        name: "Jossimar",
-        color: "bg-purple-600",
+        id: 'jossimar',
+        number: '#04',
+        name: 'Jossimar',
+        hex: '#9333ea',
+        darkHex: '#7e22ce',
+        bgClass: 'bg-purple-600',
+        textClass: 'text-purple-400',
+        borderClass: 'border-slate-800',
         cotas: 3,
         volumeMil: 280,
-        missao: false,
+        missao: true,
         syonet: false,
         safra24: false,
         safraSet: true
       },
       {
-        id: 5,
-        num: "05",
-        name: "Lucas",
-        color: "bg-rose-600",
+        id: 'lucas',
+        number: '#05',
+        name: 'Lucas',
+        hex: '#e11d48',
+        darkHex: '#be123c',
+        bgClass: 'bg-rose-600',
+        textClass: 'text-rose-400',
+        borderClass: 'border-slate-800',
         cotas: 1,
         volumeMil: 100,
-        missao: false,
+        missao: true,
         syonet: false,
         safra24: false,
         safraSet: true
       },
       {
-        id: 6,
-        num: "06",
-        name: "Henrique",
-        color: "bg-cyan-600",
+        id: 'henrique',
+        number: '#06',
+        name: 'Henrique',
+        hex: '#0891b2',
+        darkHex: '#0e7490',
+        bgClass: 'bg-cyan-600',
+        textClass: 'text-cyan-400',
+        borderClass: 'border-slate-800',
         cotas: 1,
         volumeMil: 50,
-        missao: false,
+        missao: true,
         syonet: false,
         safra24: false,
         safraSet: true
       }
     ];
 
-    let teamData = JSON.parse(JSON.stringify(OFFICIAL_DATA));
-    let isSimulated = false;
-    let editingId = null;
+    // Estado atual (permite simulação sem perder a base oficial)
+    let currentData = JSON.parse(JSON.stringify(OFFICIAL_DATA));
+    let activeSimId = null;
 
-    function calcPoints(c) {
-      let pts = c.volumeMil + (c.cotas * 25);
-      if (c.missao) pts += 30;
-      if (c.syonet) pts += 50;
-      if (c.safra24) pts += 20;
-      if (c.safraSet) pts += 20;
-      return pts;
+    // =========================================================================
+    // 2. CÁLCULO DE PONTUAÇÃO E FORMATAÇÃO
+    // =========================================================================
+    function calculatePoints(consultant) {
+      const volumePts = Number(consultant.volumeMil) || 0;
+      const cotasPts = (Number(consultant.cotas) || 0) * 25;
+      const missaoPts = consultant.missao ? 30 : 0;
+      const syonetPts = consultant.syonet ? 50 : 0;
+      const safra24Pts = consultant.safra24 ? 20 : 0;
+      const safraSetPts = consultant.safraSet ? 20 : 0;
+
+      const total = volumePts + cotasPts + missaoPts + syonetPts + safra24Pts + safraSetPts;
+      const isTudoVerde = Boolean(consultant.missao && consultant.syonet && consultant.safra24 && consultant.safraSet);
+
+      return {
+        volumePts,
+        cotasPts,
+        missaoPts,
+        syonetPts,
+        safra24Pts,
+        safraSetPts,
+        total,
+        isTudoVerde
+      };
     }
 
-    function isEligible(c) {
-      return c.missao && c.syonet && c.safra24 && c.safraSet;
+    function formatNumber(num) {
+      return num.toLocaleString('pt-BR');
     }
 
-    function formatBRL(mil) {
-      return (mil * 1000).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+    function formatCurrencyFromMil(mil) {
+      return 'R$ ' + (mil * 1000).toLocaleString('pt-BR');
     }
 
-    function render() {
-      const enriched = teamData.map(function(c) {
-        return {
-          id: c.id,
-          num: c.num,
-          name: c.name,
-          color: c.color,
-          cotas: c.cotas,
-          volumeMil: c.volumeMil,
-          missao: c.missao,
-          syonet: c.syonet,
-          safra24: c.safra24,
-          safraSet: c.safraSet,
-          points: calcPoints(c),
-          eligible: isEligible(c)
-        };
-      }).sort(function(a, b) {
-        return (b.points - a.points) || (b.volumeMil - a.volumeMil);
+    function getMedalEmoji(rankIndex) {
+      if (rankIndex === 0) return '🥇';
+      if (rankIndex === 1) return '🥈';
+      if (rankIndex === 2) return '🥉';
+      return '🏅';
+    }
+
+    // =========================================================================
+    // 3. SVG DO CARRO DE CORRIDA (COM RODA, AEROFÓLIO, VIDRO E NÚMERO)
+    // =========================================================================
+    function buildRaceCarSVG(hexColor, darkHexColor, carNumber) {
+      return `
+        <svg viewBox="0 0 132 54" class="w-24 sm:w-28 h-auto drop-shadow-[0_6px_10px_rgba(0,0,0,0.65)] select-none" aria-label="Carro ${carNumber}">
+          <!-- Sombra no asfalto -->
+          <ellipse cx="66" cy="48" rx="56" ry="4.5" fill="rgba(0,0,0,0.55)" />
+
+          <!-- Suporte e Aerofólio Traseiro -->
+          <rect x="11" y="15" width="5" height="12" rx="1.5" fill="#1e293b" />
+          <path d="M4 11 L21 11 L19 16 L3 16 Z" fill="${darkHexColor}" stroke="#0f172a" stroke-width="1.2" />
+          <rect x="3" y="9.5" width="18" height="2.5" rx="1" fill="#f8fafc" opacity="0.85" />
+
+          <!-- Carroceria Principal Esportiva -->
+          <path d="M12 36 L14 24 Q18 20 32 20 L48 11 Q66 9 84 19 L114 23 Q125 25 126 32 L125 38 L12 38 Z"
+                fill="${hexColor}" stroke="#0f172a" stroke-width="1.5" stroke-linejoin="round" />
+
+          <!-- Faixa esportiva lateral -->
+          <path d="M16 30 L122 31 L120 34 L15 34 Z" fill="#ffffff" opacity="0.22" />
+
+          <!-- Cockpit / Vidro -->
+          <path d="M47 13.5 Q64 12 80 19.5 L45 19.5 Z" fill="#0f172a" stroke="#38bdf8" stroke-width="1" />
+          <path d="M51 14.5 Q62 13.5 72 18 L49 18 Z" fill="#38bdf8" opacity="0.35" />
+
+          <!-- Número do carro na lateral -->
+          <rect x="53" y="21.5" width="26" height="12" rx="3" fill="#0f172a" opacity="0.85" />
+          <text x="66" y="30.5" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="900" font-size="9.5" letter-spacing="0.3">
+            ${carNumber}
+          </text>
+
+          <!-- Farol dianteiro LED -->
+          <path d="M116 25 L124 27 L122 30 L114 28 Z" fill="#fef08a" />
+
+          <!-- Roda Traseira -->
+          <circle cx="33" cy="38" r="10.5" fill="#090d16" stroke="#334155" stroke-width="1.5" />
+          <circle cx="33" cy="38" r="5.5" fill="#94a3b8" />
+          <circle cx="33" cy="38" r="2.2" fill="#0f172a" />
+
+          <!-- Roda Dianteira -->
+          <circle cx="101" cy="38" r="10.5" fill="#090d16" stroke="#334155" stroke-width="1.5" />
+          <circle cx="101" cy="38" r="5.5" fill="#94a3b8" />
+          <circle cx="101" cy="38" r="2.2" fill="#0f172a" />
+        </svg>
+      `;
+    }
+
+    // =========================================================================
+    // 4. RENDERIZAÇÃO COMPLETA (KPIS, PISTA E CARDS)
+    // =========================================================================
+    function renderDashboard() {
+      // Ordenar equipe por pontuação decrescente
+      const ranked = currentData
+        .map((c) => ({ ...c, calc: calculatePoints(c) }))
+        .sort((a, b) => b.calc.total - a.calc.total);
+
+      // Totais da loja
+      const totalVolumeMil = ranked.reduce((acc, c) => acc + c.volumeMil, 0);
+      const totalCotas = ranked.reduce((acc, c) => acc + c.cotas, 0);
+      const totalTeamPts = ranked.reduce((acc, c) => acc + c.calc.total, 0);
+      const leader = ranked[0];
+
+      // Atualizar KPIs
+      document.getElementById('kpi-volume').textContent = formatCurrencyFromMil(totalVolumeMil);
+      document.getElementById('kpi-cotas').textContent = `${totalCotas} cotas`;
+      document.getElementById('kpi-leader').textContent = `1º ${leader.name}`;
+      document.getElementById('kpi-leader-pts').textContent = `${formatNumber(leader.calc.total)} pts acumulados`;
+      document.getElementById('kpi-team-pts').textContent = `${formatNumber(totalTeamPts)} pts`;
+
+      // Renderizar Pista do Autódromo
+      const trackContainer = document.getElementById('track-container');
+      trackContainer.innerHTML = ranked
+        .map((c, idx) => {
+          // Progresso proporcional até a linha de chegada (1.500 pts)
+          // Deixa margem visual para o carro não cortar na borda direita
+          const rawPct = Math.min(c.calc.total / TRACK_GOAL_PTS, 1);
+          const leftPercent = Math.max(1, rawPct * 84);
+
+          return `
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center min-h-[76px]">
+              <!-- Coluna Esquerda: Info do Piloto -->
+              <div class="w-full sm:w-52 shrink-0 px-4 py-2.5 bg-slate-900/95 border-b sm:border-b-0 sm:border-r border-slate-800 flex items-center justify-between sm:justify-start gap-2.5">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="text-base shrink-0">${getMedalEmoji(idx)}</span>
+                  <div class="min-w-0">
+                    <p class="font-bold text-sm text-white truncate">${c.name}</p>
+                    <p class="text-xs text-slate-400">
+                      <span class="font-semibold text-slate-200">${formatNumber(c.calc.total)} pts</span> • ${c.cotas}c
+                    </p>
+                  </div>
+                </div>
+                <span class="sm:hidden text-xs font-extrabold px-2 py-0.5 rounded bg-slate-800 text-slate-300">
+                  ${c.number}
+                </span>
+              </div>
+
+              <!-- Coluna Direita: Faixa da Pista + Linha de Chegada + Carro SVG -->
+              <div class="relative flex-1 h-16 sm:h-[76px] track-lanes-bg overflow-hidden flex items-center">
+                <!-- Linha tracejada central da raia -->
+                <div class="absolute inset-x-0 top-1/2 border-t border-dashed border-slate-700/40 pointer-events-none"></div>
+
+                <!-- Linha de chegada quadriculada à direita -->
+                <div class="absolute right-4 sm:right-6 top-0 bottom-0 w-3.5 checkered-flag opacity-90 border-x border-slate-600/60 pointer-events-none"></div>
+
+                <!-- Carro de corrida em SVG posicionado proporcionalmente -->
+                <div
+                  class="race-car-wrapper absolute top-1/2 -translate-y-1/2 z-10 flex items-center"
+                  style="left: ${leftPercent.toFixed(2)}%;"
+                  title="${c.name}: ${formatNumber(c.calc.total)} pts (${Math.round(rawPct * 100)}% da meta de 1.500 pts)"
+                >
+                  ${buildRaceCarSVG(c.hex, c.darkHex, c.number)}
+                </div>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      // Renderizar Grid de Cards Individuais (3 colunas)
+      const cardsGrid = document.getElementById('cards-grid');
+      cardsGrid.innerHTML = ranked
+        .map((c, idx) => {
+          const statusBadge = c.calc.isTudoVerde
+            ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-extrabold tracking-wide bg-emerald-950/90 text-emerald-400 border border-emerald-700/60">✅ TUDO VERDE</span>`
+            : `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-extrabold tracking-wide bg-amber-950/80 text-amber-400 border border-amber-700/60">⏳ PENDÊNCIAS</span>`;
+
+          const cardBorder = idx === 0 ? 'border-amber-500/70 ring-1 ring-amber-500/20' : 'border-slate-800';
+
+          return `
+            <article class="bg-slate-900/95 border ${cardBorder} rounded-2xl p-5 shadow-xl flex flex-col justify-between space-y-4">
+              <!-- Topo do Card: Posição + Status -->
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="text-xs font-bold text-slate-300 flex items-center gap-1.5">
+                    <span>${getMedalEmoji(idx)}</span>
+                    <span>${idx + 1}º Lugar</span>
+                  </span>
+                  ${statusBadge}
+                </div>
+
+                <!-- Nome com Bolinha Colorida + Pontuação Total -->
+                <div class="flex items-baseline justify-between gap-2">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="w-3 h-3 rounded-full shrink-0" style="background-color: ${c.hex};"></span>
+                    <h3 class="text-xl font-extrabold text-white truncate">${c.name}</h3>
+                  </div>
+                  <div class="text-right shrink-0">
+                    <span class="text-2xl font-black ${c.textClass}">${formatNumber(c.calc.total)}</span>
+                    <span class="text-xs font-semibold text-slate-400 ml-0.5">pts</span>
+                  </div>
+                </div>
+
+                <!-- Box Volume Vendido & Cotas Fechadas -->
+                <div class="mt-4 p-3.5 rounded-xl bg-slate-950/90 border border-slate-800/90 grid grid-cols-2 gap-3">
+                  <div>
+                    <p class="text-[11px] font-medium text-slate-400">Volume Vendido</p>
+                    <p class="text-sm sm:text-base font-extrabold text-emerald-400 mt-0.5">
+                      ${formatCurrencyFromMil(c.volumeMil)}
+                    </p>
+                  </div>
+                  <div>
+                    <p class="text-[11px] font-medium text-slate-400">Cotas Fechadas</p>
+                    <p class="text-sm sm:text-base font-extrabold text-white mt-0.5">
+                      ${c.cotas} <span class="text-xs font-semibold text-slate-400">(${formatNumber(c.calc.cotasPts)} pts)</span>
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Checklist de 4 Itens -->
+                <div class="mt-3.5 space-y-2">
+                  ${renderChecklistRow('Missão da Meta', c.missao, 30)}
+                  ${renderChecklistRow('Syonet 100% Verde', c.syonet, 50)}
+                  ${renderChecklistRow('Planilha Safra 2024', c.safra24, 20)}
+                  ${renderChecklistRow('Planilha Safra Set–Dez/26', c.safraSet, 20)}
+                </div>
+              </div>
+
+              <!-- Botão Simular Pontuação -->
+              <button
+                type="button"
+                onclick="openSimModal('${c.id}')"
+                class="w-full py-2.5 px-4 rounded-xl bg-slate-800/90 hover:bg-slate-700 active:scale-[0.99] border border-slate-700/80 text-xs sm:text-sm font-bold text-slate-200 flex items-center justify-center gap-2 transition-all cursor-pointer"
+              >
+                <span>🎛️</span>
+                <span>Simular Pontuação</span>
+              </button>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    function renderChecklistRow(label, isDone, ptsValue) {
+      if (isDone) {
+        return `
+          <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-emerald-950/35 border border-emerald-800/50 text-xs">
+            <span class="flex items-center gap-2 font-semibold text-emerald-200">
+              <span>✅</span>
+              <span>${label}</span>
+            </span>
+            <span class="font-extrabold text-emerald-400">+${ptsValue} pts</span>
+          </div>
+        `;
+      }
+      return `
+        <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-950/80 border border-slate-800/90 text-xs">
+          <span class="flex items-center gap-2 font-medium text-slate-300">
+            <span class="inline-block w-3.5 h-3.5 rounded-sm bg-slate-200"></span>
+            <span>${label}</span>
+          </span>
+          <span class="font-bold text-slate-500">0 pts</span>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 5. SELETOR DE VISUALIZAÇÃO ('Tudo', 'Só Pista', 'Ranking & Cards')
+    // =========================================================================
+    function setViewMode(mode) {
+      const sectionTrack = document.getElementById('section-track');
+      const sectionCards = document.getElementById('section-cards');
+
+      const btnAll = document.getElementById('view-all');
+      const btnTrack = document.getElementById('view-track');
+      const btnCards = document.getElementById('view-cards');
+
+      [btnAll, btnTrack, btnCards].forEach((btn) => {
+        btn.className = 'px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition-all text-slate-300 hover:text-white';
       });
 
-      const totalVol = enriched.reduce(function(acc, c) { return acc + c.volumeMil; }, 0);
-      const totalCotas = enriched.reduce(function(acc, c) { return acc + c.cotas; }, 0);
-      const totalPts = enriched.reduce(function(acc, c) { return acc + c.points; }, 0);
-      const leader = enriched[0];
-
-      const maxScale = Math.max(1500, Math.ceil((leader.points * 1.12) / 100) * 100);
-
-      document.getElementById('kpi-volume').textContent = formatBRL(totalVol);
-      document.getElementById('kpi-cotas').textContent = totalCotas + ' cotas';
-      document.getElementById('kpi-lider').textContent = '1º ' + leader.name;
-      document.getElementById('kpi-lider-pts').textContent = leader.points.toLocaleString('pt-BR') + ' pts acumulados';
-      document.getElementById('kpi-pontos').textContent = totalPts.toLocaleString('pt-BR') + ' pts';
-      document.getElementById('kpi-escala').textContent = 'Meta pista: ' + maxScale.toLocaleString('pt-BR') + ' pts';
-      document.getElementById('track-max-label').textContent = maxScale.toLocaleString('pt-BR') + ' pts';
-
-      document.getElementById('sim-banner').classList.toggle('hidden', !isSimulated);
-
-      const trackEl = document.getElementById('track-container');
-      trackEl.innerHTML = enriched.map(function(c, idx) {
-        const pct = Math.min(86, Math.max(4, (c.points / maxScale) * 86));
-        const posBadge = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : (idx + 1) + 'º';
-        return '<div class="track-lane relative h-16 flex items-center px-3">' +
-          '<div class="w-28 sm:w-36 shrink-0 z-20 pr-2">' +
-            '<div class="flex items-center gap-1.5">' +
-              '<span class="text-xs font-black text-slate-300">' + posBadge + '</span>' +
-              '<span class="text-xs sm:text-sm font-extrabold text-white truncate">' + c.name + '</span>' +
-            '</div>' +
-            '<div class="text-[11px] font-bold text-slate-400">' + c.points.toLocaleString('pt-BR') + ' pts • ' + c.cotas + 'c</div>' +
-          '</div>' +
-          '<div class="relative flex-1 h-full flex items-center">' +
-            '<div class="car-transition absolute z-20 flex items-center gap-1.5" style="left: calc(' + pct + '% - 16px);">' +
-              '<div class="' + c.color + ' text-white text-[11px] font-black px-2.5 py-1 rounded-lg shadow-lg border border-white/25 flex items-center gap-1 whitespace-nowrap">' +
-                '<span>🏎️</span>' +
-                '<span>#' + c.num + '</span>' +
-              '</div>' +
-            '</div>' +
-          '</div>' +
-        '</div>';
-      }).join('');
-
-      const cardsEl = document.getElementById('cards-container');
-      cardsEl.innerHTML = enriched.map(function(c, idx) {
-        const rankLabel = idx === 0 ? '🥇 1º Lugar' : idx === 1 ? '🥈 2º Lugar' : idx === 2 ? '🥉 3º Lugar' : (idx + 1) + 'º Lugar';
-        const statusBadge = c.eligible
-          ? '<span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[11px] font-bold px-2 py-0.5 rounded">✅ TUDO VERDE</span>'
-          : '<span class="bg-amber-500/15 text-amber-300 border border-amber-500/30 text-[11px] font-bold px-2 py-0.5 rounded">⏳ PENDÊNCIAS</span>';
-
-        function pill(ok, label, pts) {
-          return '<div class="flex items-center justify-between text-xs px-2.5 py-1.5 rounded-lg border ' + (ok ? 'bg-emerald-950/50 border-emerald-700/50 text-emerald-200' : 'bg-slate-950/80 border-slate-800 text-slate-400') + '">' +
-            '<span>' + (ok ? '✅' : '⬜') + ' ' + label + '</span>' +
-            '<span class="font-bold">' + (ok ? '+' + pts : '0') + ' pts</span>' +
-          '</div>';
-        }
-
-        return '<div class="bg-slate-900/95 border ' + (idx === 0 ? 'border-amber-500/50' : 'border-slate-800') + ' rounded-2xl p-4 shadow-lg flex flex-col justify-between space-y-4">' +
-          '<div>' +
-            '<div class="flex items-center justify-between gap-2">' +
-              '<span class="text-xs font-extrabold text-slate-300">' + rankLabel + '</span>' +
-              statusBadge +
-            '</div>' +
-            '<div class="flex items-baseline justify-between mt-2">' +
-              '<h3 class="text-xl font-black text-white flex items-center gap-2">' +
-                '<span class="inline-block w-3 h-3 rounded-full ' + c.color + '"></span>' +
-                c.name +
-              '</h3>' +
-              '<span class="text-2xl font-black text-blue-400">' + c.points.toLocaleString('pt-BR') + ' <span class="text-xs font-semibold text-slate-400">pts</span></span>' +
-            '</div>' +
-            '<div class="grid grid-cols-2 gap-2 mt-3 bg-slate-950 p-2.5 rounded-xl border border-slate-800/80 text-xs">' +
-              '<div>' +
-                '<span class="text-slate-400 block">Volume Vendido</span>' +
-                '<strong class="text-emerald-400 font-extrabold">' + formatBRL(c.volumeMil) + '</strong>' +
-              '</div>' +
-              '<div>' +
-                '<span class="text-slate-400 block">Cotas Fechadas</span>' +
-                '<strong class="text-white font-extrabold">' + c.cotas + ' (' + (c.cotas * 25) + ' pts)</strong>' +
-              '</div>' +
-            '</div>' +
-            '<div class="space-y-1.5 mt-3">' +
-              pill(c.missao, 'Missão da Meta', 30) +
-              pill(c.syonet, 'Syonet 100% Verde', 50) +
-              pill(c.safra24, 'Planilha Safra 2024', 20) +
-              pill(c.safraSet, 'Planilha Safra Set–Dez/26', 20) +
-            '</div>' +
-          '</div>' +
-          '<button onclick="openModal(' + c.id + ')" class="w-full bg-slate-800 hover:bg-blue-600 text-slate-200 hover:text-white text-xs font-bold py-2.5 rounded-xl transition cursor-pointer">' +
-            '🎛️ Simular Pontuação' +
-          '</button>' +
-        '</div>';
-      }).join('');
-    }
-
-    function setView(mode) {
-      const track = document.getElementById('section-track');
-      const cards = document.getElementById('section-cards');
-      ['all', 'track', 'cards'].forEach(function(m) {
-        const btn = document.getElementById('btn-view-' + m);
-        btn.className = (m === mode)
-          ? 'px-3 py-1.5 rounded-md bg-blue-600 text-white transition'
-          : 'px-3 py-1.5 rounded-md text-slate-300 hover:text-white transition';
-      });
-
-      if (mode === 'all') {
-        track.classList.remove('hidden');
-        cards.classList.remove('hidden');
-      } else if (mode === 'track') {
-        track.classList.remove('hidden');
-        cards.classList.add('hidden');
+      if (mode === 'track') {
+        sectionTrack.classList.remove('hidden');
+        sectionCards.classList.add('hidden');
+        btnTrack.className = 'px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition-all bg-blue-600 text-white shadow';
+      } else if (mode === 'cards') {
+        sectionTrack.classList.add('hidden');
+        sectionCards.classList.remove('hidden');
+        btnCards.className = 'px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition-all bg-blue-600 text-white shadow';
       } else {
-        track.classList.add('hidden');
-        cards.classList.remove('hidden');
+        sectionTrack.classList.remove('hidden');
+        sectionCards.classList.remove('hidden');
+        btnAll.className = 'px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition-all bg-blue-600 text-white shadow';
       }
     }
 
-    function openModal(id) {
-      const c = teamData.find(function(item) { return item.id === id; });
-      if (!c) return;
-      editingId = id;
-      document.getElementById('modal-name').textContent = '#' + c.num + ' • ' + c.name;
-      document.getElementById('modal-cotas').value = c.cotas;
-      document.getElementById('modal-volume').value = c.volumeMil;
-      document.getElementById('modal-missao').checked = c.missao;
-      document.getElementById('modal-syonet').checked = c.syonet;
-      document.getElementById('modal-safra24').checked = c.safra24;
-      document.getElementById('modal-safraset').checked = c.safraSet;
-      document.getElementById('sim-modal').classList.remove('hidden');
+    // =========================================================================
+    // 6. MODAL DE SIMULAÇÃO E RESTAURAÇÃO
+    // =========================================================================
+    function openSimModal(consultantId) {
+      const person = currentData.find((c) => c.id === consultantId);
+      if (!person) return;
+
+      activeSimId = consultantId;
+      document.getElementById('sim-modal-title').textContent = `${person.number} ${person.name}`;
+      document.getElementById('sim-cotas').value = person.cotas;
+      document.getElementById('sim-volume').value = person.volumeMil;
+      document.getElementById('sim-missao').checked = person.missao;
+      document.getElementById('sim-syonet').checked = person.syonet;
+      document.getElementById('sim-safra24').checked = person.safra24;
+      document.getElementById('sim-safraset').checked = person.safraSet;
+
+      updateSimPreview();
+
+      const modal = document.getElementById('sim-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
     }
 
-    function closeModal() {
-      document.getElementById('sim-modal').classList.add('hidden');
-      editingId = null;
+    function closeSimModal() {
+      const modal = document.getElementById('sim-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      activeSimId = null;
+    }
+
+    function updateSimPreview() {
+      const temp = {
+        cotas: Math.max(0, parseInt(document.getElementById('sim-cotas').value || '0', 10)),
+        volumeMil: Math.max(0, parseInt(document.getElementById('sim-volume').value || '0', 10)),
+        missao: document.getElementById('sim-missao').checked,
+        syonet: document.getElementById('sim-syonet').checked,
+        safra24: document.getElementById('sim-safra24').checked,
+        safraSet: document.getElementById('sim-safraset').checked
+      };
+      const calc = calculatePoints(temp);
+      document.getElementById('sim-preview-total').textContent = `${formatNumber(calc.total)} pts`;
     }
 
     function applySimulation() {
-      const idx = teamData.findIndex(function(item) { return item.id === editingId; });
+      if (!activeSimId) return;
+      const idx = currentData.findIndex((c) => c.id === activeSimId);
       if (idx === -1) return;
-      teamData[idx].cotas = Math.max(0, parseInt(document.getElementById('modal-cotas').value || '0', 10));
-      teamData[idx].volumeMil = Math.max(0, parseFloat(document.getElementById('modal-volume').value || '0'));
-      teamData[idx].missao = document.getElementById('modal-missao').checked;
-      teamData[idx].syonet = document.getElementById('modal-syonet').checked;
-      teamData[idx].safra24 = document.getElementById('modal-safra24').checked;
-      teamData[idx].safraSet = document.getElementById('modal-safraset').checked;
-      isSimulated = true;
-      closeModal();
-      render();
+
+      currentData[idx] = {
+        ...currentData[idx],
+        cotas: Math.max(0, parseInt(document.getElementById('sim-cotas').value || '0', 10)),
+        volumeMil: Math.max(0, parseInt(document.getElementById('sim-volume').value || '0', 10)),
+        missao: document.getElementById('sim-missao').checked,
+        syonet: document.getElementById('sim-syonet').checked,
+        safra24: document.getElementById('sim-safra24').checked,
+        safraSet: document.getElementById('sim-safraset').checked
+      };
+
+      closeSimModal();
+      renderDashboard();
+      showToast('Simulação aplicada na pista!');
     }
 
-    function resetData() {
-      teamData = JSON.parse(JSON.stringify(OFFICIAL_DATA));
-      isSimulated = false;
-      render();
+    function restoreOfficialData() {
+      currentData = JSON.parse(JSON.stringify(OFFICIAL_DATA));
+      renderDashboard();
+      showToast(`Parcial oficial (${PARCIAL_DATE}) restaurada!`);
     }
 
-    function copyWhatsApp() {
-      const enriched = teamData.map(function(c) {
-        return {
-          name: c.name,
-          cotas: c.cotas,
-          volumeMil: c.volumeMil,
-          points: calcPoints(c),
-          eligible: isEligible(c)
-        };
-      }).sort(function(a, b) {
-        return (b.points - a.points) || (b.volumeMil - a.volumeMil);
+    // =========================================================================
+    // 7. COPIAR RESUMO PARA WHATSAPP
+    // =========================================================================
+    function copyWhatsAppSummary() {
+      const ranked = currentData
+        .map((c) => ({ ...c, calc: calculatePoints(c) }))
+        .sort((a, b) => b.calc.total - a.calc.total);
+
+      const totalVolumeMil = ranked.reduce((acc, c) => acc + c.volumeMil, 0);
+      const totalCotas = ranked.reduce((acc, c) => acc + c.cotas, 0);
+      const totalTeamPts = ranked.reduce((acc, c) => acc + c.calc.total, 0);
+
+      const lines = [
+        `🏁 *CORRIDA PELA FOLGA • ORVEL HYUNDAI (PONTO 341002)*`,
+        `📅 *Parcial:* ${PARCIAL_DATE} (Período: 01/12 a 23/12)`,
+        ``,
+        `📊 *PLACAR GERAL DA LOJA:*`,
+        `💰 Volume Vendido: *${formatCurrencyFromMil(totalVolumeMil)}*`,
+        `📄 Cotas Fechadas: *${totalCotas} cotas*`,
+        `⚡ Pontuação da Equipe: *${formatNumber(totalTeamPts)} pts*`,
+        ``,
+        `🏆 *RANKING INDIVIDUAL:*`
+      ];
+
+      ranked.forEach((c, idx) => {
+        const statusIcon = c.calc.isTudoVerde ? '✅ Tudo Verde' : '⏳ Pendências';
+        lines.push(
+          `${getMedalEmoji(idx)} *${idx + 1}º ${c.name}:* ${formatNumber(c.calc.total)} pts (${c.cotas}c • R$ ${formatNumber(c.volumeMil)} mil) — ${statusIcon}`
+        );
       });
 
-      const totalVol = enriched.reduce(function(acc, c) { return acc + c.volumeMil; }, 0);
-      const totalCotas = enriched.reduce(function(acc, c) { return acc + c.cotas; }, 0);
-      const totalPts = enriched.reduce(function(acc, c) { return acc + c.points; }, 0);
+      lines.push('');
+      lines.push(`⚠️ _Lembrete: Para conquistar a folga em 23/12 é obrigatório estar 100% TUDO VERDE!_`);
 
-      const NL = String.fromCharCode(10);
+      const text = lines.join('\n');
 
-      const lines = enriched.map(function(c, idx) {
-        const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : (idx + 1) + 'º';
-        const flag = c.eligible ? '✅ TUDO VERDE' : '⏳ Pendências';
-        return medal + ' *' + (idx + 1) + 'º ' + c.name + ':* ' + c.points.toLocaleString('pt-BR') + ' pts (' + c.cotas + ' cotas • R$ ' + c.volumeMil + ' mil) | ' + flag;
-      }).join(NL);
+      // Fallback compatível com restrições de iframe e navegadores modernos
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
 
-      const msg =
-        '🏁 *PARCIAL GINCANA DE VENDAS • ORVEL HYUNDAI (16/12)* 🏁' + NL +
-        'Rumo à folga de 23/12 — Critério *TUDO VERDE* ativo!' + NL + NL +
-        '📊 *PLACAR DA LOJA:*' + NL +
-        '💰 Volume Total: *' + formatBRL(totalVol) + '*' + NL +
-        '📄 Cotas Fechadas: *' + totalCotas + ' cotas*' + NL +
-        '⚡ Pontuação Geral: *' + totalPts.toLocaleString('pt-BR') + ' pts*' + NL + NL +
-        '🏆 *RANKING ATUALIZADO:*' + NL +
-        lines + NL + NL +
-        '🔥 Lembrando: para validar a folga no dia 23/12, todas as entregas obrigatórias precisam estar *TUDO VERDE*! Vamos acelerar! 🚀';
-
-      navigator.clipboard.writeText(msg).then(function() {
-        const toast = document.getElementById('toast');
-        toast.classList.remove('hidden');
-        setTimeout(function() { toast.classList.add('hidden'); }, 2800);
-      });
+      try {
+        document.execCommand('copy');
+        showToast('Resumo copiado para o WhatsApp!');
+      } catch (err) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => {
+            showToast('Resumo copiado para o WhatsApp!');
+          });
+        }
+      } finally {
+        document.body.removeChild(textarea);
+      }
     }
 
-    render();
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-msg');
+      toastMsg.textContent = message;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+        toast.classList.remove('translate-y-0', 'opacity-100');
+      }, 3000);
+    }
+
+    // Inicializar ao carregar a página
+    window.addEventListener('DOMContentLoaded', renderDashboard);
   </script>
 </body>
 </html>
